@@ -2159,6 +2159,14 @@
     .view-tab { flex: none; min-height: 46px; margin-bottom: 0; padding: 0 12px; gap: 7px; font-size: 14px; letter-spacing: .02em; text-transform: none; white-space: nowrap; }
     .view-tab svg { width: 16px; height: 16px; }
     .guitar-sub-tabs { margin: 0 -14px 12px; padding: 0 8px; }
+    /* Nothing under 12 px on the main screen, sizes written inline by the views included */
+    .right-panel [style*="font-size:8.5px"], .right-panel [style*="font-size: 8.5px"],
+    .right-panel [style*="font-size:9px"], .right-panel [style*="font-size: 9px"],
+    .right-panel [style*="font-size:9.5px"], .right-panel [style*="font-size: 9.5px"],
+    .right-panel [style*="font-size:10px"], .right-panel [style*="font-size: 10px"],
+    .right-panel [style*="font-size:10.5px"], .right-panel [style*="font-size: 10.5px"],
+    .right-panel [style*="font-size:11px"], .right-panel [style*="font-size: 11px"],
+    .drop-str-label, .right-panel .diag-notes, .right-panel .scale-legend-item, .right-panel .scale-pos-label { font-size: 12px !important; }
     .guitar-sub-tab { min-height: 42px; padding: 0 12px; font-size: 14px; letter-spacing: .02em; text-transform: none; }
 
     /* Chord list cards */
@@ -2220,7 +2228,8 @@
     .m-grid2 .diag-notes { font-size: 13px; }
     .m-grid2 .diag-card:not(.piano-card) > svg[role="img"], .m-grid2 .diag-card:not(.piano-card) > div > svg[role="img"] { width: 100%; max-width: 170px; }
     .m-grid2 .snd-bar { gap: 6px; }
-    .m-grid2 .snd-btn { padding: 0 12px; }
+    .m-grid2 .snd-btn, .altdom-shapes .snd-btn { padding: 0 12px; }
+    .altdom-shapes { gap: 16px 10px !important; }
 
     /* Menu: the circle of fifths on top, then the tools */
     .m-cof-card { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 4px 0 12px; background: none; border: none; border-bottom: 1px solid var(--border); font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); cursor: pointer; }
@@ -2416,6 +2425,14 @@
   .tz-fbody .tz-row b { line-height: 1.15; }
   .tz-fbody .tz-cyc { flex-wrap: nowrap; }
   .tz-fbody .tz-cyc .tz-act { flex: 1; padding: 6px 4px; text-align: center; }
+  /* Tablets: a narrower inspector, and the progression under both columns */
+  @media (max-width: 1100px) {
+    .tz-fbody .tz-view { grid-template-columns: minmax(0, 1fr) 250px; }
+    .tz-fbody .tz-prog { grid-column: 1 / -1; }
+    .tz-fbody .tz-side { grid-row: 2 / 4; }
+    .tz-fbody .tz-cyc { flex-wrap: wrap; }
+    .tz-fbody .tz-plr i { top: auto; bottom: 5px; }
+  }
   #tz-sheet { display: none; }
 
   @media (max-width: 700px) {
@@ -2867,8 +2884,8 @@
 // sw.js derives its cache name from the ?v= below, and the Technical Details
 // row is written from it, so a deploy is one edit here.
 // ══════════════════════════════════════════════
-window.APP_VERSION = 'v92';
-window.APP_DEPLOYED = '2026-11-02 10:52';
+window.APP_VERSION = 'v93';
+window.APP_DEPLOYED = '2026-12-17 10:58';
 
 // ══════════════════════════════════════════════
 // ENHARMONIC SPELLING ENGINE
@@ -2998,7 +3015,7 @@ const SCALES = {
   'Ionian ♯5':                   {intervals:[0,2,4,5,8,9,11],  family:'Harmonic Minor', formula:'W W H A2 H W H',
     desc:`Major scale with a raised 5th (♯5). The augmented triad on I is the defining colour, giving a dreamlike, ungrounded quality that sits between major and whole-tone sonorities.`},
   'Dorian ♯4':                   {intervals:[0,2,3,6,7,9,10],  family:'Harmonic Minor', formula:'W H A2 H W H W',
-    desc:`Dorian with a raised 4th (♯4). The tritone between ♭3 and ♯4 creates an exotic, Eastern tension. The II chord has a Lydian quality stacked on a minor context - rare and striking.`},
+    desc:`Dorian with a raised 4th (♯4). The ♯4 is a tritone above the root, and the wide augmented 2nd from ♭3 up to it gives the exotic, Eastern tension. A major II chord over a minor tonic - rare and striking.`},
   'Phrygian Dominant':           {intervals:[0,1,4,5,7,8,10],  family:'Harmonic Minor', formula:'H A2 H W H W W',
     desc:`Phrygian with a major 3rd. The ♭2 + major 3rd combination is the signature of Middle Eastern and Flamenco music - a major chord on I sits above the Phrygian ♭2 for maximum exotic intensity.`},
   'Lydian ♯2':                   {intervals:[0,3,4,6,7,9,11],  family:'Harmonic Minor', formula:'A2 H W H W W H',
@@ -3051,7 +3068,7 @@ const SCALES = {
     degreeMap:[0,2,3,4,6],
     desc:`Five notes — 1 ♭3 4 5 ♭7. The backbone of blues, rock, and R&B soloing. The absence of the 2nd and 6th removes harmonic tension, leaving only the most expressive blue-note-adjacent tones.`},
   'Blues':                       {intervals:[0,3,5,6,7,10],    family:'Pentatonic',     formula:'m3 W H H m3 W', pentatonic:true, preferFlats:true,
-    degreeMap:[0,2,3,3,4,6],
+    degreeMap:[0,2,3,4,4,6],
     desc:`Minor pentatonic with an added ♭5 (the "blue note" — tritone from root). That passing semitone between 4 and 5 is the defining color of blues, soul, and jazz — a chromatic smear that defies functional harmony.`},
 
   // Symmetric diminished
@@ -3070,10 +3087,10 @@ const SCALES = {
     desc:`Mixolydian with an added major 7th chromatic passing tone - eight notes, not seven. The extra note places chord tones (1 3 5 ♭7) on every downbeat when descending eighth notes start on the beat, which is the bebop language in a nutshell. Every Mixolydian tone is still there; the chromatic ♮7 is the voice-leading glue between ♭7 and the root.`},
   'Bebop Major':                 {intervals:[0,2,4,5,7,8,9,11],family:'Bebop',           formula:'W W H W H H W H',
     degreeMap:[0,1,2,3,4,5,5,6],
-    desc:`Ionian with an added ♯5/♭6 chromatic passing tone between 5 and 6. Keeps 1, 3, 5 and 7 on downbeats in descending eighth-note lines over major 7th chords. The added note creates a brief augmented colour that resolves smoothly to the 6th.`},
+    desc:`Ionian with an added ♯5/♭6 chromatic passing tone between 5 and 6. Keeps 1, 3, 5 and 6 on the beats in eighth-note lines that start on one of them, over major 6th and major 7th chords. The added note creates a brief augmented colour that resolves smoothly to the 6th.`},
   'Bebop Dorian':                {intervals:[0,2,3,4,5,7,9,10],family:'Bebop',           formula:'W H H H W W H W',
     degreeMap:[0,1,2,2,3,4,5,6],
-    desc:`Dorian with an added major 3rd chromatic passing tone. The clash between ♭3 and ♮3 is the essence of the blues/jazz crossover — it lets chord tones land on strong beats over minor 7th chords while preserving the minor colour.`},
+    desc:`Dorian with an added major 3rd chromatic passing tone. Same eight notes as the Bebop Dominant scale a 4th up, so one scale covers a whole ii-V: there the ♮3 is the passing major 7th of the V chord. Over the minor chord itself, ♭3 against ♮3 brings a blues colour.`},
 };
 
 // Derive the step formula from the interval array. The stored `formula` fields are
@@ -3101,6 +3118,9 @@ const DEGREE_NAMES_7 = ['Tonic','Supertonic','Mediant','Subdominant','Dominant',
 // a b7 is the subtonic (leading tone only when it is a semitone below the tonic),
 // and minor pentatonic's second note is a mediant, not "II".
 function degreeNames(intervals) {
+  // Seven notes: one name per degree. The Altered scale has two thirds, and by
+  // interval alone both came out "Mediant".
+  if (intervals.length === 7) return intervals.map((iv, i) => i === 6 && iv !== 11 ? 'Subtonic' : DEGREE_NAMES_7[i]);
   const BY_SEMI = ['Tonic','Supertonic','Supertonic','Mediant','Mediant','Subdominant','Tritone','Dominant','Submediant','Submediant','Subtonic','Leading Tone'];
   return intervals.map(iv => BY_SEMI[((iv % 12) + 12) % 12]);
 }
@@ -3369,7 +3389,7 @@ function classifyChord(iv){
     } else if (b.sym === 'ø9') {
       if      (shp11) { sym='ø9♯11';           qual='Half-Dim 9th ♯11' }
       else if (nat11) { sym='ø11';               qual='Half-Dim 11th' }
-      else            { sym='ø9(11)';            qual='Half-Dim 9th add11' }
+      else            { sym='ø9(♭11)';           qual='Half-Dim 9th ♭11' }
     } else if (b.sym === 'dim9') {
       if (nat11) { sym='dim11'; qual='Diminished 11th'; } else { sym=_glueExt('dim9', shp11?'♯11':'♭11'); qual='Diminished 9th ' + (shp11?'♯11':'♭11'); }
     } else if (b.sym === 'Δ9♯5') {
@@ -3573,15 +3593,22 @@ function buildOtherChords(scaleNotes, scaleIntervals, degree){
     const from=scaleIntervals[degree%n], to=scaleIntervals[(degree+d)%n];
     let diff=(to-from+12)%12; if(diff===0&&d!==0)diff=12; return diff;
   };
-  const root=get(0),step2=get(1),third=get(2),fourth=get(3),fifth=get(4);
-  const sixth=n>=6?get(5):null, seventh=n>=7?get(6):null;
-  const iv2=getIv(1),iv3=getIv(2),iv4=getIv(3),iv5=getIv(4);
-  const iv6=n>=6?getIv(5):null;
-  const iv7=(()=>{
-    if(n<7)return null;
-    const from=scaleIntervals[degree%n],to=scaleIntervals[(degree+6)%n];
-    let d=(to-from+12)%12;if(d===0)d=12;return d;
-  })();
+  const root=get(0);
+  let step2=get(1),third=get(2),fourth=get(3),fifth=get(4);
+  let sixth=n>=6?get(5):null, seventh=n>=7?get(6):null;
+  let iv2=getIv(1),iv3=getIv(2),iv4=getIv(3),iv5=getIv(4);
+  let iv6=n>=6?getIv(5):null;
+  let iv7=n>=7?getIv(6):null;
+  // On a scale that has not seven notes, the 4th note is not the 4th degree: look
+  // each chord tone up by its size (C pentatonic does give C6 and Csus2).
+  if(n!==7){
+    const pick=(...sizes)=>{
+      for(const s of sizes) for(let d=1;d<n;d++) if(getIv(d)===s) return [get(d),s];
+      return [null,null];
+    };
+    [step2,iv2]=pick(2);  [third,iv3]=pick(4,3);  [fourth,iv4]=pick(5);
+    [fifth,iv5]=pick(7,iv3===4?8:6);  [sixth,iv6]=pick(9);  [seventh,iv7]=pick(10,11);
+  }
   // add9 / add11 mean the natural 9th and 11th: a b9 or #11 is not an add9 / add11
   // (C major's IV gave "add11 = F A C B").
   const add9iv=iv2===2?14:null;
@@ -3614,12 +3641,10 @@ function buildOtherChords(scaleNotes, scaleIntervals, degree){
   if(iv5===7)                               chords.push({sym:'5',     qual:'Power chord', notes:[root,fifth],                  iv:[0,iv5]});
 
   // 7sus4, Maj7sus4
-  // Only on seven-note scales, where the 7th note is the 7th degree (on an 8-note
-  // bebop scale it is the 6th and "7sus4" came out C F G A).
-  if(n===7&&iv4===5&&iv5===7&&(iv7===10||iv7===11)) chords.push({sym:iv7===11?'Maj7sus4':'7sus4', qual:iv7===11?'Maj7 sus4':'Dom 7 sus4', notes:[root,fourth,fifth,seventh], iv:[0,iv4,iv5,iv7]});
+  if(iv4===5&&iv5===7&&(iv7===10||iv7===11)) chords.push({sym:iv7===11?'Maj7sus4':'7sus4', qual:iv7===11?'Maj7 sus4':'Dom 7 sus4', notes:[root,fourth,fifth,seventh], iv:[0,iv4,iv5,iv7]});
 
   // sus2 with 7th
-  if(n===7&&iv2===2&&iv5===7&&iv7===10) chords.push({sym:'7sus2', qual:'Dom 7 sus2', notes:[root,step2,fifth,seventh], iv:[0,iv2,iv5,iv7]});
+  if(iv2===2&&iv5===7&&iv7===10) chords.push({sym:'7sus2', qual:'Dom 7 sus2', notes:[root,step2,fifth,seventh], iv:[0,iv2,iv5,iv7]});
 
   return chords;
 }
@@ -3848,11 +3873,11 @@ function drawCoF(rootPc, scaleIntervals){
     // Dim/highlight chord cards only for diatonic slices (those with data-deg)
     const allCards = document.querySelectorAll('.chord-card, .diag-card, .drop-card');
     if(!isNaN(deg) && deg >= 0) {
+      const onDegree = c => (c.closest('.degree-section')?.id.match(/deg-(?:sec[a-z]+-)?(\d+)/) || [])[1] === String(deg);
+      const any = [...allCards].some(onDegree);   // no card of this degree here: dim nothing
       allCards.forEach(c=>{
-        c.classList.remove('cof-hi','cof-dim');
-        const sec = c.closest('[id^="deg-"]');
-        if(sec && sec.id===`deg-${deg}`) c.classList.add('cof-hi');
-        else c.classList.add('cof-dim');
+        c.classList.toggle('cof-hi', any && onDegree(c));
+        c.classList.toggle('cof-dim', any && !onDegree(c));
       });
     } else {
       allCards.forEach(c=>c.classList.remove('cof-hi','cof-dim'));
@@ -4107,7 +4132,11 @@ function scaleIdentity(intervals, scaleData) {
   }).join('  ');
 }
 
+let _stopStaffScale = () => {};
+
 function renderScaleInfo(scaleNotes, scaleData){
+  _stopStaffScale();   // a new key silences the scale still playing, its button is about to go
+  _stopStaffScale = () => {};
 
   const hero = document.getElementById('scale-hero');
   const romans = computeAllRomans(scaleData.intervals, scaleData);
@@ -4202,7 +4231,7 @@ function renderScaleInfo(scaleNotes, scaleData){
     wrap.innerHTML = makeScaleStaffSVG(scaleNotes, w, true, true);
 
     // Restore intervals toggle state after hero re-render
-    const showIv = localStorage.getItem('harmonic-show-intervals') === '1';
+    const showIv = prefGet('harmonic-show-intervals') === '1';
     const pillsEl = document.getElementById('note-pills');
     if (pillsEl && showIv) pillsEl.classList.add('show-intervals');
     const togBtn = document.getElementById('intervals-toggle');
@@ -4214,14 +4243,20 @@ function renderScaleInfo(scaleNotes, scaleData){
       let _notes = scaleNotes.slice();
       let _timer = null;
       let _noteTimers = [];
+      let _left = false;   // the banner has been redrawn, this button is gone
       const playCircle = playG.querySelector('circle');
       const playIcon   = playG.querySelector('.staff-play-icon');
+      // Notes are queued one by one, so pause really stops the scale.
+      const stopScale = () => {
+        if (!_timer) return;
+        clearTimeout(_timer); _timer = null;
+        _noteTimers.forEach(clearTimeout); _noteTimers = [];
+        if (samplerReady) sampler.releaseAll();
+      };
+      _stopStaffScale = () => { _left = true; stopScale(); };
       playG.addEventListener('click', () => {
         if (_timer) {
-          clearTimeout(_timer); _timer = null;
-          // Notes are queued one by one, so pause really stops the scale.
-          _noteTimers.forEach(clearTimeout); _noteTimers = [];
-          if (samplerReady) sampler.releaseAll();
+          stopScale();
           // reset icon to play triangle
           playIcon.setAttribute('d','M' + playG.dataset.px + ' ' + playG.dataset.py1 + 'l6 3.5-6 3.5z');
           return;
@@ -4248,6 +4283,7 @@ function renderScaleInfo(scaleNotes, scaleData){
         playIcon.setAttribute('d',`M${px} ${py-5}v10M${px+4} ${py-5}v10`);
 
         const schedule = () => {
+          if (_left) return;
           const noteDur = noteMs / 1000 * 1.8;
           midis.forEach((midi, i) => {
             _noteTimers.push(setTimeout(() => {
@@ -4274,14 +4310,15 @@ function renderScaleInfo(scaleNotes, scaleData){
 
   hero.querySelectorAll('.hero-note-item').forEach(p=>{
     p.addEventListener('click',()=>{
-      const sec=document.getElementById(`deg-${p.dataset.deg}`);
+      // Sections are named deg-3, piano-deg-3, mandolin-grip-3-deg-3...
+      const sec=document.querySelector(`#all-degrees .degree-section[id$="deg-${p.dataset.deg}"]`);
       if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
 
   // Re-apply interval visibility + button state after every render (DOM is replaced)
   const pills = document.getElementById('note-pills');
-  const intervalsOn = localStorage.getItem('harmonic-show-intervals') === '1';
+  const intervalsOn = prefGet('harmonic-show-intervals') === '1';
   if (pills) pills.classList.toggle('show-intervals', intervalsOn);
   document.getElementById('intervals-toggle')?.classList.toggle('active', intervalsOn);
 }
@@ -4694,8 +4731,7 @@ function makeAltPillsDiv(domRootPc, rootName) {
         || chromaticPcName(pc, PREFER_FLAT_PC.has(pc));
   };
   const tritPc       = (domRootPc + 6) % 12;
-  const tritName     = chromaticPcName(tritPc, PREFER_FLAT_PC.has(tritPc));
-  const tritNotes    = spellChordFromRoot(tritPc, tritName, [0,4,7,10]);
+  const tritName     = rootOnLetter(rootName, 4, tritPc);   // C7 gives Gb7, a half step above F
   const altScaleName = chromaticPcName((domRootPc + 1) % 12, true);
   const div = document.createElement('div');
   div.style.cssText = 'margin-top:6px;display:flex;flex-wrap:wrap;gap:3px;';
@@ -4707,7 +4743,7 @@ function makeAltPillsDiv(domRootPc, rootName) {
     e.stopPropagation();
     goToAltDomTab(domRootPc);
   });
-  div.appendChild(altChartBtn);
+  if (hasAltDomSection(domRootPc)) div.appendChild(altChartBtn);
   const tritPill = document.createElement('span');
   tritPill.style.cssText = `font-family:'IBM Plex Mono',monospace;font-size:10px;padding:1px 5px;border-radius:2px;border:1px solid rgba(201,168,76,.4);background:rgba(201,168,76,.1);color:var(--gold2);letter-spacing:.05em;cursor:default;`;
   tritPill.title = `Tritone sub: ${tritName}7 shares guide tones with ${rootName}7`;
@@ -5047,6 +5083,18 @@ function syncKeyDisplay() {
   el.textContent = KEY_SHORT[((parseInt(state.key)%12)+12)%12] || 'C';
 }
 
+// On a phone the eight guitar tabs scroll sideways: keep the current one in sight,
+// and again once the web fonts have changed the tabs' widths.
+function showActiveSubTab() {
+  document.querySelectorAll('.guitar-sub-tab.active').forEach(t => {
+    const row = t.parentElement;
+    if (!row || !(row.scrollWidth > row.clientWidth)) return;
+    const a = t.getBoundingClientRect(), b = row.getBoundingClientRect();
+    row.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
+  });
+}
+document.fonts?.ready?.then?.(showActiveSubTab);
+
 function renderCore(){
   const rootPc=parseInt(state.key);
   const scaleData=SCALES[state.scale];
@@ -5098,6 +5146,7 @@ function renderCore(){
   document.getElementById('banjo-sub-tabs').style.display    = isBanjo    ? 'flex' : 'none';
   document.getElementById('piano-sub-tabs').style.display    = isPiano    ? 'flex' : 'none';
   document.getElementById('chords-sub-tabs').style.display   = isChords && !compareActive ? 'flex' : 'none';
+  showActiveSubTab();
 
   // Debounce the heavy DOM rebuild with a smooth fade+slide transition
   if (_renderTimer) clearTimeout(_renderTimer);
@@ -5130,10 +5179,18 @@ function goToAltDomTab(domRootPc) {
   state.view = 'altdom';
   state.lastGuitarView = 'altdom';
   render();
-  requestAnimationFrame(() => {
+  // The view itself is rebuilt 80 ms after render().
+  setTimeout(() => {
     const target = document.querySelector('[data-altdom-root="' + domRootPc + '"]');
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  }, 120);
+}
+
+// Whether that tab has a section on this root: the mirror of V7 is a dominant the
+// key does not hold, and a button to it led nowhere.
+function hasAltDomSection(domRootPc) {
+  const scaleData = SCALES[state.scale];
+  return altDomRoots(spellScale(parseInt(state.key), scaleData.intervals, scaleData), scaleData).some(r => r.pc === domRootPc);
 }
 
 // ── Alt Dominant Tab ─────────────────────────────────────────────────────────
@@ -5147,71 +5204,75 @@ function goToAltDomTab(domRootPc) {
 // the E-string 7b5b9 / 7b5#9 and the A-string 7#5#9 forms needed five on every
 // root and were dropped.
 const ALT_DOM_VOICINGS = [
-  { sym:'7♭9',    label:'R · M3 · ♭7 · ♭9',              enharmonic:null,                   sharpIvs:[],
+  { sym:'7♭9',    label:'R · M3 · ♭7 · ♭9',              enharmonic:null,
     iv:[0,4,10,1], shapes:[
     { name:'E str.',  strings:[0,1,2,3],   ivs:[0,4,10,1] },
     { name:'A str.',  strings:[1,2,3,4],   ivs:[0,4,10,1] },
     { name:'D str.',  strings:[2,3,4,5],   ivs:[0,4,10,1] },
   ]},
-  { sym:'7♯9',    label:'R · M3 · ♭7 · ♯9',              enharmonic:'♯9 = ♭3 (enharmonic)', sharpIvs:[3],
+  { sym:'7♯9',    label:'R · M3 · ♭7 · ♯9',              enharmonic:'♯9 = ♭3 (enharmonic)',
     iv:[0,4,10,3], shapes:[
     { name:'E str.',  strings:[0,1,2,3],   ivs:[0,4,10,3] },
     { name:'A str.',  strings:[1,2,3,4],   ivs:[0,4,10,3] },
     { name:'D str.',  strings:[2,3,4,5],   ivs:[0,4,10,3] },
   ]},
-  { sym:'7sus4♭9', label:'R · P4 · ♭7 · ♭9',             enharmonic:null,                   sharpIvs:[],
+  { sym:'7sus4♭9', label:'R · P4 · ♭7 · ♭9',             enharmonic:null,
     iv:[0,5,10,1], shapes:[
     { name:'D str.',  strings:[2,3,4,5],   ivs:[0,5,10,1] },
   ]},
-  { sym:'13♭9',   label:'R · M3 · ♭7 · ♭9 · 13',         enharmonic:null,                   sharpIvs:[],
+  { sym:'13♭9',   label:'R · M3 · ♭7 · ♭9 · 13',         enharmonic:null,
     iv:[0,4,10,1,9], shapes:[
     { name:'A str.',  strings:[1,2,3,4,5], ivs:[0,4,10,1,9] },
     { name:'rootless',strings:[2,3,4,5],   ivs:[4,10,1,9] },
   ]},
-  { sym:'13♯9',   label:'R · M3 · ♭7 · ♯9 · 13',         enharmonic:'♯9 = ♭3 (enharmonic)', sharpIvs:[3],
+  { sym:'13♯9',   label:'R · M3 · ♭7 · ♯9 · 13',         enharmonic:'♯9 = ♭3 (enharmonic)',
     iv:[0,4,10,3,9], shapes:[
     { name:'E str.',  strings:[0,2,3,4,5], ivs:[0,10,4,9,3] },
   ]},
-  { sym:'7♯11',   label:'R · M3 · ♭7 · ♯11',             enharmonic:'♯11 = ♭5 (tritone)',   sharpIvs:[6],
+  { sym:'7♯11',   label:'R · M3 · ♭7 · ♯11',             enharmonic:'♯11 = ♭5 (tritone)',
     iv:[0,4,10,6], shapes:[
     { name:'E str.',  strings:[0,1,2,3],   ivs:[0,6,10,4] },
     { name:'A str.',  strings:[1,2,3,4],   ivs:[0,6,10,4] },
     { name:'A str.²', strings:[1,2,3,4],   ivs:[0,4,6,10] },
     { name:'D str.',  strings:[2,3,4,5],   ivs:[0,6,10,4] },
   ]},
-  { sym:'7♭13',   label:'R · M3 · ♭7 · ♭13',             enharmonic:'♭13 = ♯5 (aug 5th)',   sharpIvs:[],
+  { sym:'7♭13',   label:'R · M3 · ♭7 · ♭13',             enharmonic:'♭13 = ♯5 (aug 5th)',
     iv:[0,4,10,8], shapes:[
     { name:'E str.',  strings:[0,1,2,4],   ivs:[0,4,10,8] },
     { name:'A str.',  strings:[1,2,3,5],   ivs:[0,4,10,8] },
     { name:'A str.²', strings:[1,2,3,4],   ivs:[0,4,8,10] },
   ]},
-  { sym:'7♭9♭13', label:'R · M3 · ♭7 · ♭9 · ♭13',        enharmonic:'♭9=D♭ · ♭13=A♭',      sharpIvs:[],
+  { sym:'7♭9♭13', label:'R · M3 · ♭7 · ♭9 · ♭13',        enharmonic:'♭13 = ♯5 (aug 5th)',
     iv:[0,4,10,1,8], shapes:[
     { name:'E str.',  strings:[0,2,3,4,5], ivs:[0,10,4,8,1] },
     { name:'A str.',  strings:[1,2,3,4,5], ivs:[0,4,10,1,8] },
   ]},
-  { sym:'7♭5♭9',  label:'R · M3 · ♭5 · ♭7 · ♭9',         enharmonic:'♭5 = ♯11 (tritone)',   sharpIvs:[],
+  { sym:'7♭5♭9',  label:'R · M3 · ♭5 · ♭7 · ♭9',         enharmonic:'♭5 = ♯11 (tritone)',
     iv:[0,4,6,10,1], shapes:[
     { name:'A str.',  strings:[1,2,3,4,5], ivs:[0,4,10,1,6] },
   ]},
-  { sym:'7♭5♯9',  label:'R · M3 · ♭5 · ♭7 · ♯9',         enharmonic:'♭5=♯11 · ♯9=♭3',      sharpIvs:[3],
+  { sym:'7♭5♯9',  label:'R · M3 · ♭5 · ♭7 · ♯9',         enharmonic:'♭5=♯11 · ♯9=♭3',
     iv:[0,4,6,10,3], shapes:[
     { name:'A str.',  strings:[1,2,3,4,5], ivs:[0,4,10,3,6] },
   ]},
-  { sym:'7♯5♭9',  label:'R · M3 · ♭7 · ♯5 · ♭9',         enharmonic:'♯5 = ♭13 (aug 5th)',   sharpIvs:[8],
+  { sym:'7♯5♭9',  label:'R · M3 · ♭7 · ♯5 · ♭9',         enharmonic:'♯5 = ♭13 (aug 5th)',
     iv:[0,4,8,10,1], shapes:[
     { name:'E str.',  strings:[0,2,3,4,5], ivs:[0,10,4,8,1] },
     { name:'A str.',  strings:[1,2,3,4,5], ivs:[0,4,10,1,8] },
   ]},
-  { sym:'7♯5♯9',  label:'R · M3 · ♭7 · ♯5 · ♯9',         enharmonic:'♯5=♭13 · ♯9=♭3',      sharpIvs:[3,8],
+  { sym:'7♯5♯9',  label:'R · M3 · ♭7 · ♯5 · ♯9',         enharmonic:'♯5=♭13 · ♯9=♭3',
     iv:[0,4,8,10,3], shapes:[
     { name:'E str.',  strings:[0,2,3,4,5], ivs:[0,10,3,8,4] },
   ]},
 ];
 
-function altDomSharpPcs(rootPc, sharpIvs) {
-  if (!sharpIvs?.length) return null;
-  return new Set(sharpIvs.map(iv => ((rootPc + iv) % 12 + 12) % 12));
+// Note names of an altered dominant, each alteration on its own letter: the ♯9 of
+// C is D♯, its ♭5 is G♭ and its ♯11 F♯.
+function altDomNames(domPc, domName, alt) {
+  const letters = _EXT_DEG.slice();
+  if (alt.sym.includes('♭5')) letters[6] = 4;
+  if (alt.sym.includes('♯5')) letters[8] = 4;
+  return alt.iv.map(iv => _nameOnLetter(LETTERS[(letterIndex(domName) + letters[iv]) % 7], (domPc + iv) % 12));
 }
 
 // Derive frets for one altered-dominant template at a given root.
@@ -5276,6 +5337,8 @@ function computeVoicingFromTemplate(rootPc, template) {
 function altDomRoots(scaleNotes, scaleData) {
   const rootPc = parseInt(state.key);
   const domRoots = [];
+  // Its own chord list is built on the tonic dominant, not on stacked thirds.
+  if (scaleData.specialChords === 'halfwhole' && state.mode !== 'secdom') return [{ pc: rootPc, name: scaleNotes[0] }];
   if (state.mode === 'secdom') {
     const romans = computeAllRomans(scaleData.intervals, scaleData);
     buildSecondaryDominants(rootPc, scaleData.intervals, romans).forEach(item => {
@@ -5318,7 +5381,7 @@ function renderAltDomTab(scaleNotes, scaleData) {
 
   domRoots.forEach(({ pc: domPc, name: domName }) => {
     const tritPc   = (domPc + 6) % 12;
-    const tritName = chromaticPcName(tritPc, PREFER_FLAT_PC.has(tritPc));
+    const tritName = rootOnLetter(domName, 4, tritPc);
 
     const section = document.createElement('div');
     section.dataset.altdomRoot = domPc;
@@ -5330,15 +5393,15 @@ function renderAltDomTab(scaleNotes, scaleData) {
     section.appendChild(title);
 
     const grid = document.createElement('div');
-    grid.style.cssText = `display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px 16px;`;
+    grid.style.cssText = `display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,485px),1fr));gap:20px 16px;`;
 
     // Pre-build nav list for all valid shapes for this root
     const rootNavList = [];
     ALT_DOM_VOICINGS.forEach(alt => {
-      const fsp = altDomSharpPcs(domPc, alt.sharpIvs);
+      const names = altDomNames(domPc, domName, alt);
       alt.shapes.forEach(shape => {
         const v = computeVoicingFromTemplate(domPc, shape);
-        if (v) rootNavList.push({ frets6: v.frets6, pcs6: v.pcs6, rootPc: domPc, title: `${domName}${alt.sym}`, forceSharpPcs: fsp });
+        if (v) rootNavList.push({ frets6: v.frets6, pcs6: v.pcs6, rootPc: domPc, title: `${domName}${alt.sym}`, notes: names });
       });
     });
     let rootNavIdx = 0;
@@ -5353,9 +5416,10 @@ function renderAltDomTab(scaleNotes, scaleData) {
       group.appendChild(lbl);
 
       const shapesRow = document.createElement('div');
-      shapesRow.style.cssText = `display:flex;gap:10px;align-items:flex-start;`;
+      shapesRow.className = 'altdom-shapes';
+      shapesRow.style.cssText = `display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:flex-start;`;
       let anyShape = false;
-      const fsp = altDomSharpPcs(domPc, alt.sharpIvs);
+      const names = altDomNames(domPc, domName, alt);
 
       alt.shapes.forEach(shape => {
         const v = computeVoicingFromTemplate(domPc, shape);
@@ -5370,7 +5434,7 @@ function renderAltDomTab(scaleNotes, scaleData) {
         cell.appendChild(sl);
         const svgWrap = document.createElement('div');
         svgWrap.style.cssText = `cursor:pointer;`;
-        svgWrap.innerHTML = makeChordDiagram(v.frets6, v.pcs6, domPc, 155, fsp);
+        svgWrap.innerHTML = withChordSpelling(names, () => makeChordDiagram(v.frets6, v.pcs6, domPc, 155));
         svgWrap.addEventListener('click', () => showDiagramModal(null, null, null, null, rootNavList, ni));
         cell.appendChild(svgWrap);
         cell._voicing = { frets6: v.frets6, pcs6: v.pcs6 };
@@ -5471,6 +5535,7 @@ function computeGuitarVoicing(pcs, stringIndices, ascendingPitch=true) {
       const span = maxF - minF;
       const hasOpen = !isDropVoicing && cur.some(f => f === 0);
       if (span > (isDropVoicing ? 4 : (hasOpen ? 5 : 4))) return;
+      if (hasOpen && maxF > 5) return;   // an open bass under a hand at fret 10 is not a shell
 
       // Finger count. Nothing checked this before, so a wide four-note shape could
       // in principle be emitted with no hand able to play it. A barre across two or
@@ -5593,7 +5658,11 @@ function getBasicVoicing(rootPc, ivArray, bassStr = null) {
     return [...new Set(pcsOut)];
   }
 
-  const pcs = jazzVoicingPcs(ivArray, rootPc);
+  // An altered 5th is what names the chord: without it Bø7♭9 is drawn as Bm7♭9. Kept
+  // whenever a hand can hold it, otherwise the four-note selection stands.
+  let pcs = jazzVoicingPcs(ivArray, rootPc);
+  const fifth = ivArray.length > 4 && [6, 8].includes(ivArray[2]) ? allPcs[2] : null;
+  const selections = fifth === null || pcs.includes(fifth) ? [pcs] : [[...pcs, fifth], pcs];
 
   function allPerms(arr) {
     if(arr.length<=1) return [arr];
@@ -5626,6 +5695,8 @@ function getBasicVoicing(rootPc, ivArray, bassStr = null) {
     return best ? {ss,frets:best.frets,pcs:best.pcs,score:bestScore} : null;
   }
 
+  let globalBest=null, globalScore=Infinity;
+  for (pcs of selections) {
   const stringSets = bassStr === 0
     ? (pcs.length >= 5 ? [[0,1,2,3,4]] : [[0,1,2,3]])
     : bassStr === 1
@@ -5635,10 +5706,11 @@ function getBasicVoicing(rootPc, ivArray, bassStr = null) {
     : pcs.length >= 5
     ? [[1,2,3,4,5],[0,1,2,3,4]]
     : [[1,2,3,4],[2,3,4,5],[0,1,2,3]];
-  let globalBest=null, globalScore=Infinity;
   for(const ss of stringSets) {
     const v=tryStringSet(ss);
     if(v && v.score<globalScore){ globalScore=v.score; globalBest=v; }
+  }
+  if (globalBest) break;
   }
   if(!globalBest) return null;
 
@@ -5721,7 +5793,7 @@ function detectBarre(frets6) {
   return null;
 }
 
-function makeChordDiagram(frets6, pcs6, rootPc, w=140, forceSharpPcs=null) {
+function makeChordDiagram(frets6, pcs6, rootPc, w=140) {
   const NUM_STR  = 6;
 
   // Determine fret window first so NUM_FRET can adapt to the actual span
@@ -5812,7 +5884,7 @@ function makeChordDiagram(frets6, pcs6, rootPc, w=140, forceSharpPcs=null) {
         const fill = isRoot ? '#c9a84c' : isBarreNote ? '#5c5075' : '#6a5f90';
         const dotR = Math.min(Math.max(6.5, fretH * 0.34), strGap * 0.44);
         const _pc  = ((pc%12)+12)%12;
-        const lbl  = pc !== -1 ? (forceSharpPcs?.has(_pc) ? NOTE_NAMES_SHARP[_pc] : dotName(_pc)) : '';
+        const lbl  = pc !== -1 ? dotName(_pc) : '';
         g.push(`<circle cx="${x}" cy="${y}" r="${dotR}" fill="${fill}"/>`);
         if (lbl) g.push(`<text x="${x}" y="${y}" font-family="IBM Plex Mono,monospace" font-size="${dotR * (matchMedia('(max-width: 700px)').matches ? 1.2 : 0.88)}" font-weight="600" fill="#fff" text-anchor="middle" dominant-baseline="middle">${lbl}</text>`);
       }
@@ -5888,7 +5960,7 @@ function showDiagramModal(frets6, pcs6, rootPc, title, navList, navIdx) {
   const diagSize = Math.min(420, Math.floor(Math.min(window.innerWidth, window.innerHeight) * 0.72));
   const contentHtml = `
     <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#f0e8d8">${cur.title}</div>
-    <div style="max-width:100%;overflow:hidden;">${makeChordDiagram(cur.frets6, cur.pcs6, cur.rootPc, diagSize, cur.forceSharpPcs||null)}</div>
+    <div style="max-width:100%;overflow:hidden;">${withChordSpelling(cur.notes, () => makeChordDiagram(cur.frets6, cur.pcs6, cur.rootPc, diagSize))}</div>
     <div id="dm-snd"></div>
     ${navHtml}
     <div style="font-size:9px;color:#8b93a3;font-family:'IBM Plex Mono',monospace;letter-spacing:.1em">${hasNav?'← swipe or arrows →  ·  ':''}click anywhere to close</div>`;
@@ -5934,7 +6006,7 @@ function makeDiagCard(chRootPc, notes, sym, qual, iv, animDelay) {
   if (voicing) {
     diagSvg = withChordSpelling(notes, () => makeChordDiagram(voicing.frets6, voicing.pcs6, chRootPc, 128));
     card.style.cursor = 'pointer';
-    card._voicing = { frets6: voicing.frets6, pcs6: voicing.pcs6, rootPc: chRootPc, title };
+    card._voicing = { frets6: voicing.frets6, pcs6: voicing.pcs6, rootPc: chRootPc, title, notes };
     card.dataset.navCard = 'guitar';
     card.addEventListener('click', () => {
       const all = Array.from(document.querySelectorAll('.diag-card[data-nav-card="guitar"]'));
@@ -5949,11 +6021,10 @@ function makeDiagCard(chRootPc, notes, sym, qual, iv, animDelay) {
     // symbols use (no5 / no3), so the pill row and the dots agree.
     const omitted = notes.filter(n => !voicedPcs.has(((noteNameToPc(n))%12+12)%12));
     if (omitted.length) {
-      const rootPcN = ((chRootPc % 12) + 12) % 12;
+      // From the chord's own intervals: 14 is the 9th, not the 2nd, and 15 a ♯9, not a 3rd.
       const degOf = n => {
-        const iv = ((noteNameToPc(n) - rootPcN) % 12 + 12) % 12;
-        return iv === 7 ? 'no5' : iv === 3 || iv === 4 ? 'no3'
-             : iv === 6 || iv === 8 ? 'no5' : 'no ' + iName(iv);
+        const x = iv[notes.indexOf(n)];
+        return x === 3 || x === 4 ? 'no3' : x >= 6 && x <= 8 ? 'no5' : 'no ' + iName(x);
       };
       omitTag = [...new Set(omitted.map(degOf))].join(', ');
     }
@@ -5963,7 +6034,7 @@ function makeDiagCard(chRootPc, notes, sym, qual, iv, animDelay) {
     <div class="diag-quality">${qual}</div>
     ${diagSvg}
     <div class="diag-notes">${displayNotes.join(' · ')}${omitTag ? `<span style="opacity:.55"> (${omitTag})</span>` : ''}</div>`;
-  if (qual.includes('Dom') && !qual.includes('sus')) {
+  if (qual.includes('Dom') && !qual.includes('sus') && hasAltDomSection(chRootPc)) {
     const altBtn = document.createElement('button');
     altBtn.style.cssText = `margin-top:8px;padding:4px 8px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);border-radius:3px;color:rgba(201,168,76,.7);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;cursor:pointer;text-transform:uppercase;display:block;width:100%;`;
     altBtn.textContent = '🎸 Altered voicings';
@@ -6141,41 +6212,33 @@ function keepSeventhChords(entries, container) {
   return kept;
 }
 
+// The secondary chords of the current mode and the colour their labels carry, or
+// null in a diatonic mode. Shared by Shell, Drop 2, Drop 3 and Arpeggios.
+function secondaryChordItems(scaleNotes, scaleData) {
+  const rootPc = parseInt(state.key), ivs = scaleData.intervals;
+  const romans = computeAllRomans(ivs, scaleData);
+  if (state.mode === 'secdom') return { color: '#e07070', items: buildSecondaryDominants(rootPc, ivs, romans) };
+  if (state.mode === 'secdim') return { color: '#7090c0', items: buildSecondaryDiminished(rootPc, ivs, romans, scaleNotes) };
+  if (state.mode === 'secsub') return { color: '#70b8a0', items: buildSecondarySubdominants(rootPc, ivs, romans) };
+  return null;
+}
+
 function renderShellVoicings(scaleNotes, scaleData) {
   const container = document.getElementById('all-degrees');
   container.innerHTML = '';
-  const rootPc  = parseInt(state.key);
-  const isSecDom = state.mode === 'secdom';
-  const isSecDim = state.mode === 'secdim';
 
   let chordEntries = [];
 
-  if (isSecDom) {
-    const romans = computeAllRomans(scaleData.intervals, scaleData);
-    const items  = buildSecondaryDominants(rootPc, scaleData.intervals, romans);
-    items.forEach(({degIdx, label, chord}) => {
+  const secondary = secondaryChordItems(scaleNotes, scaleData);
+  if (secondary) {
+    secondary.items.forEach(({degIdx, label, chord}) => {
       const chRootPc = noteNameToPc(chord.root);
-      const chord4pcs = chord.notes.map(n=>noteNameToPc(n));
       chordEntries.push({
-        degIdx, sectionId: `deg-secdom-${degIdx}-${chRootPc}`,
-        headerHtml: `<span class="degree-num" style="font-size:18px;color:#e07070">${label}</span>`,
+        degIdx, sectionId: `deg-${state.mode}-${degIdx}-${chRootPc}`,
+        headerHtml: `<span class="degree-num" style="font-size:18px;color:${secondary.color}">${label}</span>`,
         chordNotes: chord.notes,
-        sym: chord.sym, chRootPc, chord4pcs,
-        labelBadge: `<span style="font-size:9px;font-family:IBM Plex Mono,monospace;color:#e07070;letter-spacing:.1em;text-transform:uppercase;margin-left:8px">${label}</span>`
-      });
-    });
-  } else if (isSecDim) {
-    const romans = computeAllRomans(scaleData.intervals, scaleData);
-    const items  = buildSecondaryDiminished(rootPc, scaleData.intervals, romans, scaleNotes);
-    items.forEach(({degIdx, label, chord}) => {
-      const chRootPc = noteNameToPc(chord.root);
-      const chord4pcs = chord.notes.map(n => noteNameToPc(n));
-      chordEntries.push({
-        degIdx, sectionId: `deg-secdim-${degIdx}-${chRootPc}`,
-        headerHtml: `<span class="degree-num" style="font-size:18px;color:#7090c0">${label}</span>`,
-        chordNotes: chord.notes,
-        sym: chord.sym, chRootPc, chord4pcs,
-        labelBadge: `<span style="font-size:9px;font-family:IBM Plex Mono,monospace;color:#7090c0;letter-spacing:.1em;text-transform:uppercase;margin-left:8px">${label}</span>`
+        sym: chord.sym, chRootPc, chord4pcs: chord.notes.map(n => noteNameToPc(n)),
+        labelBadge: `<span style="font-size:9px;font-family:IBM Plex Mono,monospace;color:${secondary.color};letter-spacing:.1em;text-transform:uppercase;margin-left:8px">${label}</span>`
       });
     });
   } else {
@@ -6197,7 +6260,7 @@ function renderShellVoicings(scaleNotes, scaleData) {
   }
 
   chordEntries = keepSeventhChords(chordEntries, container);
-  chordEntries.forEach(({degIdx, sectionId, headerHtml, chordNotes, sym, chRootPc, chord4pcs, labelBadge}) => {
+  chordEntries.forEach(({sectionId, headerHtml, chordNotes, sym, chRootPc, chord4pcs, labelBadge}) => withChordSpelling(chordNotes, () => {
     const sec = document.createElement('div');
     sec.className = 'degree-section'; sec.id = sectionId;
 
@@ -6250,7 +6313,7 @@ function renderShellVoicings(scaleNotes, scaleData) {
         const card = document.createElement('div');
         card.className = 'drop-card shell-card';
         card.style.cssText += `border-color:${col.border};cursor:pointer;animation-delay:${totalCards*.04}s;`;
-        card._voicing = { frets6, pcs6, rootPc: chRootPc, title };
+        card._voicing = { frets6, pcs6, rootPc: chRootPc, title, notes: chordNotes };
         card.dataset.navCard = 'shell';
         card.addEventListener('click', () => {
           const all = Array.from(document.querySelectorAll('.drop-card[data-nav-card="shell"]'));
@@ -6280,7 +6343,7 @@ function renderShellVoicings(scaleNotes, scaleData) {
 
     const dv=document.createElement('div'); dv.className='section-divider'; sec.appendChild(dv);
     container.appendChild(sec);
-  });
+  }));
 }
 
 // ══════════════════════════════════════════════
@@ -6297,41 +6360,21 @@ const DROP_INV_COLORS = [
 function renderDropVoicings(scaleNotes, scaleData, dropNum) {
   const container = document.getElementById('all-degrees');
   container.innerHTML = '';
-  const rootPc  = parseInt(state.key);
-  const isSecDom = state.mode === 'secdom';
-  const isSecDim = state.mode === 'secdim';
 
   // Build the list of 4-note chords to display
   // Each entry: { degIdx, sectionId, headerHtml, chordNotes[4], sym, chRootPc, chord4pcs }
   let chordEntries = [];
 
-  if (isSecDom) {
-    const romans = computeAllRomans(scaleData.intervals, scaleData);
-    const items  = buildSecondaryDominants(rootPc, scaleData.intervals, romans);
-    items.forEach(({degIdx, label, chord}) => {
+  const secondary = secondaryChordItems(scaleNotes, scaleData);
+  if (secondary) {
+    secondary.items.forEach(({degIdx, label, chord}) => {
       const chRootPc = noteNameToPc(chord.root);
-      // Dom7 is always [root, maj3, p5, m7]
-      const chord4pcs = chord.notes.map(n=>noteNameToPc(n));
       chordEntries.push({
-        degIdx, sectionId: `deg-secdom-${degIdx}-${chRootPc}`,
-        headerHtml: `<span class="degree-num" style="font-size:18px;color:#e07070">${label}</span>`,
+        degIdx, sectionId: `deg-${state.mode}-${degIdx}-${chRootPc}`,
+        headerHtml: `<span class="degree-num" style="font-size:18px;color:${secondary.color}">${label}</span>`,
         chordNotes: chord.notes,
-        sym: chord.sym, chRootPc, chord4pcs,
-        labelBadge: `<span style="font-size:9px;font-family:IBM Plex Mono,monospace;color:#e07070;letter-spacing:.1em;text-transform:uppercase;margin-left:8px">${label}</span>`
-      });
-    });
-  } else if (isSecDim) {
-    const romans = computeAllRomans(scaleData.intervals, scaleData);
-    const items  = buildSecondaryDiminished(rootPc, scaleData.intervals, romans, scaleNotes);
-    items.forEach(({degIdx, label, chord}) => {
-      const chRootPc = noteNameToPc(chord.root);
-      const chord4pcs = chord.notes.map(n => noteNameToPc(n));
-      chordEntries.push({
-        degIdx, sectionId: `deg-secdim-${degIdx}-${chRootPc}`,
-        headerHtml: `<span class="degree-num" style="font-size:18px;color:#7090c0">${label}</span>`,
-        chordNotes: chord.notes,
-        sym: chord.sym, chRootPc, chord4pcs,
-        labelBadge: `<span style="font-size:9px;font-family:IBM Plex Mono,monospace;color:#7090c0;letter-spacing:.1em;text-transform:uppercase;margin-left:8px">${label}</span>`
+        sym: chord.sym, chRootPc, chord4pcs: chord.notes.map(n => noteNameToPc(n)),
+        labelBadge: `<span style="font-size:9px;font-family:IBM Plex Mono,monospace;color:${secondary.color};letter-spacing:.1em;text-transform:uppercase;margin-left:8px">${label}</span>`
       });
     });
   } else {
@@ -6353,7 +6396,7 @@ function renderDropVoicings(scaleNotes, scaleData, dropNum) {
   }
 
   chordEntries = keepSeventhChords(chordEntries, container);
-  chordEntries.forEach(({degIdx, sectionId, headerHtml, chordNotes, sym, chRootPc, chord4pcs, labelBadge}) => {
+  chordEntries.forEach(({sectionId, headerHtml, chordNotes, sym, chRootPc, chord4pcs, labelBadge}) => withChordSpelling(chordNotes, () => {
     const sec = document.createElement('div');
     sec.className = 'degree-section'; sec.id = sectionId;
 
@@ -6411,7 +6454,7 @@ function renderDropVoicings(scaleNotes, scaleData, dropNum) {
           const card = document.createElement('div');
           card.className = `drop-card d${dropNum}-card`;
           card.style.cssText += `border-color:${col.border};cursor:pointer;animation-delay:${totalCards*.04}s;`;
-          card._voicing = { frets6, pcs6, rootPc: chRootPc, title };
+          card._voicing = { frets6, pcs6, rootPc: chRootPc, title, notes: chordNotes };
           card.dataset.navCard = 'drop';
           card.addEventListener('click', () => {
             const all = Array.from(document.querySelectorAll('.drop-card[data-nav-card="drop"]'));
@@ -6445,7 +6488,7 @@ function renderDropVoicings(scaleNotes, scaleData, dropNum) {
 
     const dv=document.createElement('div'); dv.className='section-divider'; sec.appendChild(dv);
     container.appendChild(sec);
-  });
+  }));
 }
 
 
@@ -6527,7 +6570,7 @@ function makeArpeggioDiagram(notes, rootPc, w=440, pcNameMap=null, anchorStr=nul
   const minFret = Math.min(...allFrets);
   const maxFret = Math.max(...allFrets);
   const hasOpen = notes.some(n => n.fret === 0);
-  const startFret = hasOpen ? 0 : Math.max(1, minFret - 1);
+  const startFret = hasOpen ? 0 : Math.max(0, minFret - 1);   // the first space drawn is fret startFret + 1
   const endFret = Math.max(startFret + 4, maxFret + 1);
   const numFrets = endFret - startFret;
 
@@ -6595,31 +6638,17 @@ function makeArpeggioDiagram(notes, rootPc, w=440, pcNameMap=null, anchorStr=nul
 function renderArpeggios(scaleNotes, scaleData) {
   const container = document.getElementById('all-degrees');
   container.innerHTML = '';
-  const rootPc  = parseInt(state.key);
-  const isSecDom = state.mode === 'secdom';
-  const isSecDim = state.mode === 'secdim';
-  const scaleLen = scaleNotes.length;
   const DNAMES   = degreeNames(scaleData.intervals);
   const showDegreeNames = state.scale==='Major (Ionian)' || state.scale==='Aeolian (Natural Minor)';
   const romans   = computeAllRomans(scaleData.intervals, scaleData);
 
   let chordEntries = [];
 
-  if (isSecDom) {
-    const items = buildSecondaryDominants(rootPc, scaleData.intervals, romans);
-    items.forEach(({degIdx, label, chord}) => {
-      const chRootPc  = noteNameToPc(chord.root);
-      const pcs       = chord.notes.map(n => noteNameToPc(n));
-      chordEntries.push({ degIdx, headerHtml: `<span class="degree-num" style="font-size:18px;color:#e07070">${label}</span>`,
-        chordNotes: chord.notes, sym: chord.sym, chRootPc, pcs });
-    });
-  } else if (isSecDim) {
-    const items = buildSecondaryDiminished(rootPc, scaleData.intervals, romans, scaleNotes);
-    items.forEach(({degIdx, label, chord}) => {
-      const chRootPc  = noteNameToPc(chord.root);
-      const pcs       = chord.notes.map(n => noteNameToPc(n));
-      chordEntries.push({ degIdx, headerHtml: `<span class="degree-num" style="font-size:18px;color:#7090c0">${label}</span>`,
-        chordNotes: chord.notes, sym: chord.sym, chRootPc, pcs });
+  const secondary = secondaryChordItems(scaleNotes, scaleData);
+  if (secondary) {
+    secondary.items.forEach(({degIdx, label, chord}) => {
+      chordEntries.push({ degIdx, headerHtml: `<span class="degree-num" style="font-size:18px;color:${secondary.color}">${label}</span>`,
+        chordNotes: chord.notes, sym: chord.sym, chRootPc: noteNameToPc(chord.root), pcs: chord.notes.map(n => noteNameToPc(n)) });
     });
   } else {
     scaleNotes.forEach((_, di) => {
@@ -6720,6 +6749,14 @@ const SCALE_CHAR = {
 };
 
 const INTERVAL_LABEL = ['R','♭2','2','♭3','3','4','♯4','5','♭6','6','♭7','7'];
+// Degree names of the scale on screen, by semitone: the tritone is the ♭5 of Locrian
+// and the ♯4 of Lydian.
+let _degLabels = INTERVAL_LABEL;
+function scaleDegreeLabels(intervals, scaleData) {
+  const labels = INTERVAL_LABEL.slice();
+  scaleIdentity(intervals, scaleData).split('  ').forEach((name, i) => { if (i) labels[intervals[i] % 12] = name; });
+  return labels;
+}
 const SC_OPEN_PC = [4, 9, 2, 7, 11, 4]; // E A D G B e open pitch classes
 const SC_ROOT_COL = '#e05555';
 const SC_CHAR_COL = '#55aa70';
@@ -6816,7 +6853,7 @@ function makeScaleFretboardSVG(intervals, rootPc, charSemitones, startFret, endF
       if (intNorm.includes(sem)) {
         const col    = dotColor(sem);
         const op     = dotOp(sem);
-        const lbl    = showNotes ? dotName((openPc + 12) % 12) : (INTERVAL_LABEL[sem] || '?');
+        const lbl    = showNotes ? dotName((openPc + 12) % 12) : (_degLabels[sem] || '?');
         const cx     = padL - DOT_R - 2;
         svg += `<circle cx="${cx}" cy="${y.toFixed(1)}" r="${DOT_R}" fill="${col}" opacity="${op}"/>`;
         svg += `<text x="${cx}" y="${(y + 0.5).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${lbl.length > 1 ? Math.round(DOT_R*0.85) : Math.round(DOT_R*1.1)}" font-family="IBM Plex Mono,monospace" font-weight="600" fill="#fff" opacity="${op}">${lbl}</text>`;
@@ -6830,7 +6867,7 @@ function makeScaleFretboardSVG(intervals, rootPc, charSemitones, startFret, endF
       if (!intNorm.includes(sem)) continue;
       const col    = dotColor(sem);
       const op     = dotOp(sem);
-      const lbl    = showNotes ? dotName(pc) : (INTERVAL_LABEL[sem] || '?');
+      const lbl    = showNotes ? dotName(pc) : (_degLabels[sem] || '?');
       const slot   = f - startFret;
       const cx     = padL + (slot - 0.5) * fretW;
       svg += `<circle cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT_R}" fill="${col}" opacity="${op}"/>`;
@@ -6981,6 +7018,7 @@ function renderScaleTabFor(container, scaleNotes, scaleData, instrument, openPCs
   const rootPc    = parseInt(state.key);
   const rootPcN   = ((rootPc % 12) + 12) % 12;
   const intervals = scaleData.intervals;
+  _degLabels = scaleDegreeLabels(intervals, scaleData);
   const charSems  = SCALE_CHAR[state.scale] || [];
   const scaleName = `${scaleNotes[0]} ${state.scale}`;
   const showNotes = state.scaleLabelMode === 'notes';
@@ -6988,7 +7026,7 @@ function renderScaleTabFor(container, scaleNotes, scaleData, instrument, openPCs
   // ── Characteristic note descriptions ─────────────────
   const charDesc = charSems.map(s => {
     const pc = (rootPcN + s + 12) % 12;
-    return `${INTERVAL_LABEL[s]} (${dotName(pc)})`;
+    return `${_degLabels[s]} (${dotName(pc)})`;
   }).join(', ');
 
   // ── Header row (title + toggle) ───────────────────────
@@ -7835,14 +7873,14 @@ function renderGripTab(instr, scaleNotes, scaleData, cfgUI) {
         let sel = grips.best || 0;
         const paint = () => {
           const gr = grips[sel];
-          diagWrap.innerHTML = makeGripDiagram(instr, gr, chRootPc, 128,
-            { label: state.gripLabel, chordTones: iv.map(x => ((x % 12) + 12) % 12) });
+          diagWrap.innerHTML = withChordSpelling(notes, () => makeGripDiagram(instr, gr, chRootPc, 128,
+            { label: state.gripLabel, chordTones: iv.map(x => ((x % 12) + 12) % 12) }));
           capWrap.textContent = gripCaption(instr, gr);
           pillWrap.querySelectorAll('button').forEach((b, i) => {
             b.style.color       = i === sel ? 'var(--gold2)' : 'var(--muted)';
             b.style.borderColor = i === sel ? 'var(--gold)'  : 'var(--border)';
           });
-          card._voicing = { instr, grip: gr, rootPc: chRootPc, iv,
+          card._voicing = { instr, grip: gr, rootPc: chRootPc, iv, notes,
                             title: `${notes[0]}${sym} — ${gripCaption(instr, gr)}` };
         };
 
@@ -7927,7 +7965,7 @@ function showGripModal(navList, idx) {
 
   const html = `
     <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#f0e8d8;text-align:center">${cur.title}</div>
-    ${makeGripDiagram(cur.instr, cur.grip, cur.rootPc, 260, { label: state.gripLabel, chordTones: cur.iv.map(x => ((x % 12) + 12) % 12) })}
+    ${withChordSpelling(cur.notes, () => makeGripDiagram(cur.instr, cur.grip, cur.rootPc, 260, { label: state.gripLabel, chordTones: cur.iv.map(x => ((x % 12) + 12) % 12) }))}
     <div id="gm-snd"></div>
     <div style="display:flex;align-items:center;gap:10px">
       <span id="gm-prev">${btn(hasPrev, '◀')}</span>
@@ -8665,10 +8703,10 @@ function makeScaleStaffSVG(noteNames, w, bright, playBtn) {
       const {diaStep: pDS} = _parseNote(names[i-1]);
       let oct = prev;
       if (diaStep === pDS) {
-        // Same letter (e.g., Ab→A): use PC to decide whether to bump
-        const curPc = noteNameToPc(name);
-        const prevPc = noteNameToPc(names[i-1]);
-        if (curPc <= prevPc) oct++;
+        // Same letter: A♭ to A stays on its line. Compared by accidental, not pitch
+        // class: from C♭ (11) to C (0) is a step up, not an octave.
+        const sharpness = s => ({ '♭♭': -2, '♭': -1, '♯': 1, '♯♯': 2 })[_parseNote(s).acc] || 0;
+        if (sharpness(name) <= sharpness(names[i-1])) oct++;
       } else if (oct * 7 + diaStep <= prev * 7 + pDS) {
         oct++;
       }
@@ -8912,12 +8950,12 @@ function getMandolinVoicing(rootPc, ivArray) {
     pcs = [...new Set([0,1,3,topIdx].map(i => ((rootPc+ivArray[Math.min(i,ivArray.length-1)])%12+12)%12))];
   }
   // A triad needs a fourth note: try doubling the root, the fifth and the third and
-  // let the score choose (G = 0-0-2-3, A = 2-2-4-5, C = 0-2-3-0). Always doubling the
+  // let the score choose (G = 0-0-2-3, A = 2-2-4-0, C = 0-2-3-3). Always doubling the
   // third made the standard open shapes unreachable.
   let sets;
   if (pcs.length === 3) sets = [[pcs[0], 0], [pcs[2], 1], [pcs[1], 1]].map(([d, pen]) => ({ pcs: [...pcs, d], pen }));
   else {
-    while (pcs.length < 4) pcs.push(pcs[0]);
+    for (let i = 0; pcs.length < 4; i++) pcs.push(pcs[i]);   // a power chord doubles both notes: C5 = 5-5-3-3
     sets = [{ pcs: pcs.slice(0, 4), pen: 0 }];
   }
 
@@ -8942,18 +8980,18 @@ function getMandolinVoicing(rootPc, ivArray) {
 
 function makeMandoDiagram(frets4, pcs4, rootPc, w) {
   w = w || 120;
-  const NUM_FRET = 5;
   const played = (frets4||[]).filter(f=>f>0);
   const minP   = played.length ? Math.min(...played) : 0;
   const maxP   = played.length ? Math.max(...played) : 0;
   // An open-position shape keeps the nut in view (G = 0-0-2-3), instead of a
   // window starting at fret 2 with open strings floating above it.
   const hasOpen = (frets4||[]).some(f => f === 0);
-  const startF = (minP <= 1 || (hasOpen && maxP <= NUM_FRET)) ? 0 : minP - 1;
+  const startF = (minP <= 1 || (hasOpen && maxP <= 5)) ? 0 : minP - 1;
+  const NUM_FRET = Math.max(5, maxP - startF);   // a wider shape gets more rows, not missing dots
   // Room for the "Nfr" label so it never sits under a dot on the G string.
   const padL = startF > 0 ? 28 : 18, padR = 18, padT = 22, padB = 22;
   const strGap = (w - padL - padR) / 3;
-  const fretH  = Math.round((w - 36) * 0.44);
+  const fretH  = Math.round((w - 36) * 0.44 * 5 / NUM_FRET);
   const gridH  = NUM_FRET * fretH;
   const h      = padT + gridH + padB;
   const g = [];
@@ -9061,7 +9099,7 @@ function showMandoDiagramModal(frets4, pcs4, rootPc, title, navList, navIdx) {
 
   const contentHtml = `
     <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#f0e8d8">${cur.title}</div>
-    ${makeMandoDiagram(cur.frets4, cur.pcs4, cur.rootPc, 240)}
+    ${withChordSpelling(cur.notes, () => makeMandoDiagram(cur.frets4, cur.pcs4, cur.rootPc, 240))}
     <div id="dm-snd"></div>
     ${navHtml}
     <div style="font-size:9px;color:#8b93a3;font-family:'IBM Plex Mono',monospace">Mandolin G · D · A · E${hasNav?' · ← swipe or arrows →':''} · click to close</div>`;
@@ -9157,7 +9195,7 @@ function renderMandolin(scaleNotes, scaleData) {
       if (voicing) {
         diagHTML = withChordSpelling(ch.notes, () => makeMandoDiagram(voicing.frets4, voicing.pcs4, chRootPc, 116));
         card.style.cursor = 'pointer';
-        card._voicing = { frets4: voicing.frets4, pcs4: voicing.pcs4, rootPc: chRootPc, title };
+        card._voicing = { frets4: voicing.frets4, pcs4: voicing.pcs4, rootPc: chRootPc, title, notes: ch.notes };
         card.dataset.navCard = 'mando';
         card.addEventListener('click', () => {
           const all = Array.from(document.querySelectorAll('[data-nav-card="mando"]'));
@@ -9201,7 +9239,7 @@ function renderMandolin(scaleNotes, scaleData) {
           let altDiagHTML = `<div style="color:var(--muted);font-size:10px;padding:20px 0;text-align:center">-</div>`;
           let altDisplayNotes = altNotes;
           if (altVoicing) {
-            altDiagHTML = makeMandoDiagram(altVoicing.frets4, altVoicing.pcs4, chRootPc, 116);
+            altDiagHTML = withChordSpelling(ch.notes, () => makeMandoDiagram(altVoicing.frets4, altVoicing.pcs4, chRootPc, 116));
             altCard._voicing = { frets4: altVoicing.frets4 };
             const voicedPcs = new Set(altVoicing.pcs4.filter(p=>p!==-1).map(p=>((p%12)+12)%12));
             const filtered = altNotes.filter(n => voicedPcs.has(((noteNameToPc(n))%12+12)%12));
@@ -9339,6 +9377,26 @@ function ensureCompMasterBus() {
   return compMasterBus;
 }
 
+// triggerAttackRelease hands its notes to a scheduled stop, after which Tone's own
+// releaseAll no longer knows them: a strum rang on under the next one, and Stop let
+// the last chords ring. Keep hold of the sources until they end.
+function dampable(s) {
+  const ringing = new Set();
+  const triggerRelease = s.triggerRelease.bind(s), releaseAll = s.releaseAll.bind(s);
+  s.triggerRelease = (notes, time) => {
+    ringing.forEach(src => { if (src.disposed) ringing.delete(src); });
+    s._activeSources.forEach(list => list.forEach(src => ringing.add(src)));
+    return triggerRelease(notes, time);
+  };
+  s.releaseAll = time => {
+    releaseAll(time);
+    ringing.forEach(src => { if (!src.disposed) src.stop(time); });
+    ringing.clear();
+    return s;
+  };
+  return s;
+}
+
 // Re-establish a single sampler→bus connection before scheduling: a stop may have
 // disconnected the shared sampler to silence notes already queued.
 function _ensureSamplerConnected() {
@@ -9350,7 +9408,7 @@ function _ensureSamplerConnected() {
 function initSampler() {
   const loading = document.getElementById('sampler-loading');
   if (loading) loading.style.display = 'inline';
-  sampler = new Tone.Sampler({
+  sampler = dampable(new Tone.Sampler({
     urls: {
       A0:'A0.mp3', C1:'C1.mp3', 'D#1':'Ds1.mp3', 'F#1':'Fs1.mp3', A1:'A1.mp3',
       C2:'C2.mp3', 'D#2':'Ds2.mp3', 'F#2':'Fs2.mp3', A2:'A2.mp3',
@@ -9375,7 +9433,7 @@ function initSampler() {
       _samplerReadyCbs.forEach(f => f());
       _samplerReadyCbs = [];
     }
-  }).connect(ensureCompMasterBus());
+  }).connect(ensureCompMasterBus()));
 }
 
 // ── Guitar sampler (real acoustic guitar samples) ──
@@ -9386,7 +9444,7 @@ function initGuitarSampler() {
   if (guitarSampler) return;
   const gLoading = document.getElementById('guitar-sampler-loading');
   if (gLoading) gLoading.style.display = 'inline';
-  guitarSampler = new Tone.Sampler({
+  guitarSampler = dampable(new Tone.Sampler({
     urls: {
       'F4':'F4.mp3','F#2':'Fs2.mp3','F#3':'Fs3.mp3','F#4':'Fs4.mp3',
       'G2':'G2.mp3','G3':'G3.mp3','G4':'G4.mp3',
@@ -9412,7 +9470,7 @@ function initGuitarSampler() {
       const gl = document.getElementById('guitar-sampler-loading');
       if (gl) { gl.style.display = 'inline'; gl.textContent = '⚠ guitar samples unavailable - piano used instead'; }
     }
-  }).connect(ensureCompMasterBus());
+  }).connect(ensureCompMasterBus()));
 }
 
 // ── Audio Context ───────────────────────────────
@@ -10381,7 +10439,14 @@ function classifyNeg(ivs) {
 // so rank the qualities explicitly, most idiomatic first.
 const _NEG_SYM_RANK = ['Δ7','m7','7','ø7','mΔ7','dim7','','m','dim','aug',
                        'augMaj7','aug7','6','m6','m(♭6)'];
-function bestRootForNeg(pcs) {
+// The mirror of a major key lies in its parallel minor: name the notes from there
+// (A major mirrors to A minor, so F stays F and C is not B♯).
+function negNoteNames(tonicPc) {
+  const aeolian = SCALES['Aeolian (Natural Minor)'];
+  return _spellMap([], spellScale(tonicPc, aeolian.intervals, aeolian));
+}
+
+function bestRootForNeg(pcs, names = []) {
   const uniq = [...new Set(pcs)];
   let best = null;
   for (const rootCand of uniq) {
@@ -10399,7 +10464,7 @@ function bestRootForNeg(pcs) {
     .map(r => ({ r, c: classifyNeg(uniq.map(p => ((p - r) + 12) % 12).sort((a, b) => a - b)) }))
     .filter(x => x.c.sym !== '?' && _NEG_SYM_RANK.indexOf(x.c.sym) >= 0)
     .sort((a, b) => _NEG_SYM_RANK.indexOf(a.c.sym) - _NEG_SYM_RANK.indexOf(b.c.sym));
-  best.alt = alts.length ? pcToName(alts[0].r) + alts[0].c.sym : null;
+  best.alt = alts.length ? (names[alts[0].r] || pcToName(alts[0].r)) + alts[0].c.sym : null;
   return best;
 }
 
@@ -10414,13 +10479,12 @@ function buildNegTransformText(di) {
   const scaleNotes = spellScale(rootPc, scaleData.intervals, scaleData);
   const chordNotes = buildChord(scaleNotes, di, Math.min(n, scaleNotes.length));
   if (chordNotes.length < 4) return null;
+  const names = negNoteNames(rootPc);
   return chordNotes.map(noteName => {
     const p = noteNameToPc(noteName);
     if (p < 0) return `${noteName} → ?`;
     const mirP = negMirrorPcCoF(p, rootPc);
-    const cands = PITCH_CANDIDATES[mirP];
-    const mirName = (PREFER_FLAT_PC.has(mirP) && cands.length > 1) ? cands[1] : cands[0];
-    return `${noteName} → ${mirName}`;
+    return `${noteName} → ${names[mirP] || pcToName(mirP)}`;
   }).join('  ·  ');
 }
 
@@ -10428,6 +10492,8 @@ function buildNegTransformText(di) {
 function buildNegChord(origNotes, tonicPc) {
   const srcPcs = origNotes.map(n => noteNameToPc(n)).filter(p => p >= 0);
   if (!srcPcs.length) return null;
+  const names = negNoteNames(tonicPc);
+  const nameOf = pc => names[pc] || pcToName(pc);
 
   // Five notes and more (9ths, 11ths, 13ths): the mirror of a stack of thirds is
   // a stack of thirds read downward, so it is named from the mirror of its top
@@ -10441,21 +10507,16 @@ function buildNegChord(origNotes, tonicPc) {
       ivs.push(iv);
     }
     const named = classifyChord(ivs);
-    const notes = ivs.map(iv => { const pc = (rev[0] + iv) % 12, c = PITCH_CANDIDATES[pc];
-      return (PREFER_FLAT_PC.has(pc) && c.length > 1) ? c[1] : c[0]; });
+    const notes = ivs.map(iv => nameOf((rev[0] + iv) % 12));
     return { root: notes[0], sym: named.sym, qual: named.qual, notes, iv: ivs };
   }
 
   const mirrored = srcPcs.map(p => negMirrorPcCoF(p, tonicPc));
-  const best = bestRootForNeg(mirrored);
+  const best = bestRootForNeg(mirrored, names);
   if (!best) return null;
 
   // Spell notes from best root using the sorted interval set
-  const notes = best.ivs.map(iv => {
-    const pc = (best.rootPc + iv) % 12;
-    const cands = PITCH_CANDIDATES[pc];
-    return (PREFER_FLAT_PC.has(pc) && cands.length > 1) ? cands[1] : cands[0];
-  });
+  const notes = best.ivs.map(iv => nameOf((best.rootPc + iv) % 12));
 
   const qual = best.alt ? `${best.qual} (also reads as ${best.alt})` : best.qual;
   return { root: notes[0], sym: best.sym, qual, notes, iv: best.ivs };
@@ -10734,17 +10795,15 @@ function getStrumDurations(durationSecs, beatsPerChord) {
       const isUp     = b.d === 'u';
       const isGhost  = b.g === true;
       const velocity = isAccent ? 1.0 : isGhost ? 0.22 : isUp ? 0.48 : 0.72;
-      // Swing: applies to any hit that falls near the "and" of a beat (offbeat 8th-note position)
-      // Beat position 0.0-1.0 within one beat; offbeat = 0.4–0.65 range
+      // Swing delays the "and" of the beat only, by the same amount as the plain
+      // comping and the drums, so the three stay together.
       const rawOffset = i * strumBeatDur;
       const beatPos   = (rawOffset % beatDur) / beatDur; // 0.0–1.0 within beat
-      const isOffbeat = beatPos > 0.38 && beatPos < 0.68;
-      // swing% maps: Light(30)→+15%, Medium(55)→+27.5%, Hard(75)→+37.5% of a beat
-      const swingOff  = (progSwing > 0 && (isOffbeat || isUp))
-                        ? beatDur * (progSwing / 200) : 0;
+      const isOffbeat = Math.abs(beatPos - 0.5) < 0.01;
+      const swingOff  = isOffbeat ? (beatDur / 2) * (progSwing / 200) : 0;
       const jitter    = (Math.random() - 0.5) * 0.006; // ±3ms humanization
       hits.push({
-        offset:  rawOffset + swingOff + jitter,
+        offset:  Math.max(0, rawOffset + swingOff + jitter),   // before 0 the first strum is never played
         dur:     strumBeatDur * 1.8,
         up:      isUp,
         velocity,
@@ -10819,8 +10878,7 @@ function findScaleRelationships(rootPc, scaleName) {
       if (r === rootPc) continue;
       const shared = countSharedNotes(ivA, data.intervals, rootPc, r);
       if (shared === totalNotes) {
-        const noteName = PREFER_FLAT_PC.has(r) && PITCH_CANDIDATES[r].length > 1 ? PITCH_CANDIDATES[r][1] : PITCH_CANDIDATES[r][0];
-        const label = noteName + ' ' + name;
+        const label = spellScale(r, data.intervals, data)[0] + ' ' + name;
         if (!relative.find(x => x.label === label)) {
           relative.push({ label, key: r, scale: name, rootPc: r });
         }
@@ -10967,15 +11025,16 @@ function renderCadenceSuggester(scaleNotes, scaleData) {
     { name: 'vi–IV–I–V',       seq: [5, 3, 0, 4], desc: '"Axis" progression. Used in thousands of pop songs.' },
   ];
 
-  // In a mode whose fifth degree is minor there is no leading tone: v-i is a
-  // modal close, not the "strongest resolution" (Aeolian, Dorian, Phrygian...).
-  const vMinor = /^m(?!aj)/.test(degChord(4).name.replace(scaleNotes[4], ''));
+  // Only a major chord a perfect fifth above the tonic holds the leading tone that
+  // makes V-I the "strongest resolution": anything else is a modal close (v in
+  // Aeolian, the diminished v of Phrygian, the major ♭V of Locrian).
+  const modalV = ivs[4] !== 7 || !['major', 'aug'].includes(diatonicQuality(ivs, 4));
   let html = '';
   CADENCES.forEach(cad => {
     const chords = cad.seq.map(di => di < n ? degChord(di) : null).filter(Boolean);
     if (chords.length < cad.seq.length) return; // scale too short
     let name = cad.name, desc = cad.desc;
-    if (vMinor && cad.seq.includes(4)) {
+    if (modalV && cad.seq.includes(4)) {
       name = name.replace(/\(([^)]*)\)/, () => '(' + chords.map(c => c.roman).join('–') + ')');
       if (cad.name.startsWith('Perfect')) { name = name.replace('Perfect', 'Modal'); desc = 'No leading tone here: a softer, modal close. For a strong V-i, borrow V7 from harmonic minor.'; }
     }
@@ -11110,6 +11169,8 @@ function renderPivotChords() {
   if (!container) return;
 
   const srcRootPc  = parseInt(state.key);
+  const keyEl = document.getElementById('pivot-key');
+  if (!keyEl.dataset.chosen) keyEl.value = (srcRootPc + 7) % 12;
   const srcScale   = SCALES[state.scale];
   if (!srcScale) { container.innerHTML = ''; return; }
 
@@ -11402,7 +11463,7 @@ function renderComparison() {
 
   function renderCol(container, rootPc, scaleData, scaleNotes, otherPcs, keyLabel, isB) {
     const ivs = scaleData.intervals;
-    const n = Math.min(ivs.length, 7);
+    const n = ivs.length;
     const romans = computeAllRomans(ivs, scaleData);   // without scaleData, minor pentatonic read I ♯II IV V ♯VI
     const scaleName = Object.keys(SCALES).find(k => SCALES[k] === scaleData) || '';
     let colHtml = `<div class="compare-col-hdr ${isB?'b':''}">${scaleNotes[0]} ${scaleName}</div>`;
@@ -11496,9 +11557,15 @@ function showSlotSubPopover(triggerEl, ch, slotIdx, onAdd) {
 
   // Sus substitutions
   subs.push({
-    arrow: `${rootName}sus2 or ${rootName}sus4`,
-    desc: 'Replace with a suspended chord on the same root for ambiguity.',
+    arrow: `${rootName}sus2`,
+    desc: 'Same root, the 3rd gives way to the 2nd: neither major nor minor.',
     newSym: 'sus2', newQual: 'Suspended 2nd',
+    rootPc, rootName,
+  });
+  subs.push({
+    arrow: `${rootName}sus4`,
+    desc: 'Same root, the 3rd gives way to the 4th, which wants to fall back to it.',
+    newSym: 'sus4', newQual: 'Suspended 4th',
     rootPc, rootName,
   });
 
@@ -11551,7 +11618,8 @@ function showSlotSubPopover(triggerEl, ch, slotIdx, onAdd) {
   _subPopover = pop;
 
   let inner = `<div class="slot-sub-popover-title">Substitutions for ${_escHtml(rootName)}${_escHtml(sym)}</div>
-    <button class="slot-sub-close" title="Close">×</button>`;
+    <button class="slot-sub-close" title="Close">×</button>
+    <div class="slot-sub-desc">Tap one to add it after this chord.</div>`;
   subs.forEach(s => {
     inner += `<div class="slot-sub-row" data-rootpc="${s.rootPc}" data-sym="${_escHtml(s.newSym)}" data-qual="${encodeURIComponent(s.newQual)}" data-root="${_escHtml(s.rootName)}">
       <div class="slot-sub-arrow">${_escHtml(s.arrow)}</div>
@@ -11687,11 +11755,12 @@ document.getElementById('transpose-up').addEventListener('click',()=>{
 });
 
 // ── Scale search filter ──
+let showCurrentScale = () => {};
 (function(){
   const searchEl = document.getElementById('scale-search');
   const selEl    = document.getElementById('sel-scale');
   if (!searchEl || !selEl) return;
-  searchEl.addEventListener('input', () => {
+  const applyFilter = () => {
     const q = searchEl.value.trim().toLowerCase();
     // Rebuild options filtered by query
     selEl.innerHTML = '';
@@ -11714,8 +11783,20 @@ document.getElementById('transpose-up').addEventListener('click',()=>{
       const o = document.createElement('option');
       o.disabled = true; o.selected = true; o.textContent = 'No scale matches "' + searchEl.value.trim() + '"';
       selEl.appendChild(o);
+    } else if (!Array.from(selEl.options).some(o => o.value === state.scale)) {
+      // The list would show its first match as if it were the current scale, and
+      // picking that one then changed nothing.
+      const o = document.createElement('option');
+      o.value = state.scale; o.disabled = true; o.selected = true; o.textContent = state.scale;
+      selEl.insertBefore(o, selEl.firstChild);
     }
-  });
+  };
+  searchEl.addEventListener('input', applyFilter);
+  // A history or relationship chip can lead to a scale the filter hides.
+  showCurrentScale = () => {
+    if (selEl.value === state.scale) return;
+    searchEl.value = ''; applyFilter();
+  };
   // Typing only filters; Enter opens the first match (each keystroke used to switch
   // scale and fill the History strip with scales nobody picked).
   searchEl.addEventListener('keydown', e => {
@@ -11738,7 +11819,7 @@ document.getElementById('view-tabs').addEventListener('click',e=>{
   const tab = e.target.closest('.view-tab');
   if(!tab || tab.classList.contains('disabled')) return;
   const tv = tab.dataset.view;
-  if (tv==='guitar')   state.view = state.lastGuitarView   || 'diagrams';
+  if (tv==='guitar')   state.view = document.getElementById('tab-' + state.lastGuitarView)?.classList.contains('disabled') ? 'diagrams' : state.lastGuitarView || 'diagrams';
   else if (tv==='mandolin') state.view = state.lastMandolinView || 'mandolin';
   else if (tv==='banjo')    state.view = state.lastBanjoView    || 'banjo';
   else if (tv==='piano')    state.view = state.lastPianoView    || 'piano';
@@ -11854,6 +11935,11 @@ function rebuildCompPresets() {
 // ── Init ──
 buildSelectors();
 
+// A browser set to block site data throws on any localStorage access: preferences are
+// then simply not kept, instead of the page stopping halfway.
+function prefGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function prefSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
 // ── URL Hash: encode/decode state so the page is shareable ──
 // Format: #k=0&s=Major+(Ionian)&m=4&v=list (+ &f=1 for the full-screen Tonnetz)
 function encodeHash(st) {
@@ -11885,8 +11971,8 @@ function decodeHash(hash) {
   } catch (e) { return null; }
 }
 
-// Apply hash state on load (shared link support)
-(function() {
+// Apply a shared link: on load, and when one is pasted into the open tab.
+function applyHash() {
   const fromHash = decodeHash(location.hash);
   if (fromHash) {
     state.key   = fromHash.key;
@@ -11905,7 +11991,12 @@ function decodeHash(hash) {
       b.classList.toggle('active', b.dataset.n === state.mode);
     });
   }
-})();
+  return !!fromHash;
+}
+applyHash();
+window.addEventListener('hashchange', () => {
+  if (location.hash !== encodeHash(state) && applyHash()) render();
+});
 
 // ── History: remember last 15 unique key+scale combos (persisted to localStorage) ──
 const _HISTORY_MAX = 15;
@@ -11914,7 +12005,10 @@ const _HISTORY_KEY = 'harmonic-history';
 const KEY_SHORT = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 
 let _history = (() => {
-  try { return JSON.parse(localStorage.getItem(_HISTORY_KEY)) || []; } catch(e) { return []; }
+  try {
+    const list = JSON.parse(localStorage.getItem(_HISTORY_KEY));
+    return Array.isArray(list) ? list.filter(h => h && KEY_SHORT[h.key] && Object.hasOwn(SCALES, h.scale)) : [];
+  } catch(e) { return []; }
 })();
 
 function historyPush(key, scale) {
@@ -11973,6 +12067,7 @@ function renderHistory() {
 
 // Every navigation: redraw, keep the shareable URL in step, remember the key + scale.
 function render() {
+  showCurrentScale();
   renderCore();
   syncUrl();
   historyPush(state.key, state.scale);
@@ -12786,10 +12881,12 @@ function updateRailActive() {
   const rail = document.getElementById('m-rail');
   if (rail.hidden || !PHONE_MQ.matches || state.view === 'tonnetz') return;
   const limit =document.getElementById('m-top').offsetHeight + 24;
-  let active = null;
+  let active = null, reached = -Infinity;
   rail.querySelectorAll('.m-rl').forEach(b => {
-    const sec = document.getElementById(b.dataset.target);
-    if (sec && sec.getBoundingClientRect().top <= limit) active = b;
+    const top = document.getElementById(b.dataset.target)?.getBoundingClientRect().top;
+    // Two degrees can share a row: the one just tapped, otherwise the first.
+    const sameRow = Math.abs(top - reached) <= 1 && b.dataset.target === rail.dataset.tapped;
+    if (top <= limit && (top > reached + 1 || sameRow)) { active = b; reached = top; }
   });
   rail.querySelectorAll('.m-rl').forEach(b => b.classList.toggle('on', b === active));
   if (active && rail.scrollWidth > rail.clientWidth)
@@ -12935,7 +13032,10 @@ document.getElementById('m-rail').addEventListener('click', e => {
   const b = e.target.closest('.m-rl');
   if (b && b.dataset.deg) { tzStop(); tzSelectDegree(+b.dataset.deg); return; }
   const sec = b && document.getElementById(b.dataset.target);
-  if (sec) sec.scrollIntoView({ block: 'start' });
+  if (!sec) return;
+  e.currentTarget.dataset.tapped = b.dataset.target;
+  sec.scrollIntoView({ block: 'start' });
+  updateRailActive();
 });
 document.getElementById('scale-hero').addEventListener('click', e => {
   const b = e.target.closest('.m-about');
@@ -12961,14 +13061,12 @@ initCollapsibles();
 (function() {
   const getPills = () => document.getElementById('note-pills');
   // Default is OFF — only activate if user explicitly turned it on
-  if (localStorage.getItem('harmonic-show-intervals') === null)
-    localStorage.setItem('harmonic-show-intervals', '0');
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#intervals-toggle')) return;
     const pills = getPills();
     if (!pills) return;
     const on = pills.classList.toggle('show-intervals');
-    localStorage.setItem('harmonic-show-intervals', on ? '1' : '0');
+    prefSet('harmonic-show-intervals', on ? '1' : '0');
     document.getElementById('intervals-toggle')?.classList.toggle('active', on);
   });
 })();
@@ -12987,8 +13085,7 @@ document.getElementById('reset-prefs-btn')?.addEventListener('click', () => {
   const ps = document.getElementById('pivot-scale');
   if (!pk || !ps) return;
   KEYS.forEach((k,i)=>{const o=document.createElement('option');o.value=i;o.textContent=k;pk.appendChild(o);});
-  // default to dominant (perfect 5th up)
-  pk.value = (parseInt(state.key)+7)%12;
+  // renderPivotChords() keeps it on the dominant (perfect 5th up) until one is chosen here
   SCALE_FAMILIES.forEach(fam=>{
     const g=document.createElement('optgroup');g.label=fam;
     Object.entries(SCALES).filter(([,v])=>v.family===fam).forEach(([k])=>{
@@ -12996,7 +13093,7 @@ document.getElementById('reset-prefs-btn')?.addEventListener('click', () => {
     });
     ps.appendChild(g);
   });
-  pk.addEventListener('change', renderPivotChords);
+  pk.addEventListener('change', () => { pk.dataset.chosen = '1'; renderPivotChords(); });
   ps.addEventListener('change', renderPivotChords);
 })();
 // Auto-open prog builder only when chords are added
@@ -13139,7 +13236,7 @@ document.getElementById('all-degrees').addEventListener('click', e => {
       <div class="tech-row"><span class="tech-key">Chord naming</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">classifyChord()</code> - recursive classifier; N=3 triads → N=7 full 13th chords. Lead-sheet standard: maj7/m7/7/ø7/dim7; cumulative extensions; alterations suffix. Assumes a stack of thirds, which <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">chordIntervals()</code> only produces on seven-note scales, so anything it cannot name falls through to <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">classifyNonTertian()</code>: pentatonic, hexatonic and octatonic scales stack scale STEPS and yield sus, quartal and added-tone sonorities, named from their interval content (core third / fifth / seventh, then added tones with explicit <em>no5</em> / <em>no3</em> markers). Compound intervals stay compound - 15 semitones is a ♯9, not a ♭3.</span></div>
       <div class="tech-row"><span class="tech-key">Step formula</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">scaleFormula()</code> derives the H / W / A2 / m3 / M3 step pattern from the interval array at render time, so the displayed formula can never drift from the actual scale. A 3-semitone step reads A2 in a heptatonic scale (adjacent letter names) and m3 when the scale has fewer degrees and skips a letter.</span></div>
       <div class="tech-row"><span class="tech-key">Keyboard access</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">a11yTagClickables()</code> gives every clickable div / span / SVG path a <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">tabindex</code>, a role and a label after each render; a MutationObserver re-tags whatever gets rebuilt, and one delegated handler turns Enter / Space into a click. Circle-of-Fifths slices are all labelled for assistive tech but only the diatonic ones join the tab order, and the hover readout also fires on focus.</span></div>
-      <div class="tech-row"><span class="tech-key">Enharmonic spelling</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">spellScale()</code> - sequential letter assignment for heptatonic; PREFER_FLAT_PC set for pentatonic</span></div>
+      <div class="tech-row"><span class="tech-key">Enharmonic spelling</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">spellScale()</code> - seven-note scales take one letter per degree; the others are spelled from each note's degree (♭3, ♯4...). PREFER_FLAT_PC only picks the tonic's own name (Eb rather than D#). Chord diagrams, Shell, Drop, grips and Alt. Dom use the chord's spelling, negative harmony the parallel minor's.</span></div>
       <div class="tech-row"><span class="tech-key">Roman numerals</span><span class="tech-val">Compared against Major reference intervals; handles pentatonic degree naming separately</span></div>
       <div class="tech-row"><span class="tech-key">Chromatic chords</span><span class="tech-val">Computed at render time from the quality of each degree: secondary dominants = dom7 a fifth above each major / minor degree (<code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">buildSecondaryDominants</code>), secondary diminished = dim7 a semitone below, spelled on the letter below the target, secondary subdominants = Δ7 a fourth above; any of these already wholly in the scale is skipped. Chromatic mediants = the four triads of the tonic's quality a minor or major third above or below the tonic, each labelled with its one common tone.</span></div>
       <div class="tech-row"><span class="tech-key">Others mode</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">buildOtherChords()</code>: sus2, sus4, (m)add9, (m)add11, 6, m6, 6/9, m6/9, aug, dim, 5, and on seven-note scales 7sus4, Maj7sus4, 7sus2, each only when every tone is in the scale (add9 / add11 need the natural 9th / 11th).</span></div>
@@ -13161,14 +13258,14 @@ document.getElementById('all-degrees').addEventListener('click', e => {
       <div class="tech-row"><span class="tech-key">System</span><span class="tech-val">CAGED-based: 5 positions anchored by root on each string (E, A, D, G, B). Each shape labelled E form, A form, D form, G form, C form.</span></div>
       <div class="tech-row"><span class="tech-key">Fret window</span><span class="tech-val">Compact 5-fret span: <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">anchorFret ± 2</code>. All chord tones on all 6 strings within the window are candidates.</span></div>
       <div class="tech-row"><span class="tech-key">Note selection</span><span class="tech-val">Every chord tone in the position, taken in strictly ascending pitch (so a correct R–3–5–7 cycle, but starting on whichever chord tone is lowest in the window rather than always the root). Max 2 notes per string, minimum 4 notes per shape. The root on the anchor string is ringed in gold, since that is the dot the form is named after.</span></div>
-      <div class="tech-row"><span class="tech-key">Scope</span><span class="tech-val">Always 7th chords (4 pitch classes), whatever the chord mode: the scale's diatonic 7ths, or the secondary dominants / secondary diminished 7ths in those two modes. Shell, Drop 2 and Drop 3 follow the same rule.</span></div>
+      <div class="tech-row"><span class="tech-key">Scope</span><span class="tech-val">7th chords only (4 pitch classes), so the tab is available in 7ths mode (the scale's diatonic 7ths) and in the three Secondary modes (<code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">secondaryChordItems()</code>: dominants, diminished 7ths, subdominants), greyed out otherwise. Shell, Drop 2 and Drop 3 follow the same rule.</span></div>
       <div class="tech-row"><span class="tech-key">SVG diagrams</span><span class="tech-val">Horizontal fretboard: strings horizontal (E bottom → e top), frets as vertical lines. Gold dots = root, purple = other chord tones, note names inside dots. Click opens near-fullscreen modal (98vw × 96vh); mouse-wheel or pinch zooms up to 6×; overflow scrolls to pan.</span></div>
     </div>
 
     <div class="tech-section">
       <div class="tech-section-title">Mandolin Engine</div>
       <div class="tech-row"><span class="tech-key">Tuning</span><span class="tech-val">G3-D4-A4-E5 (MIDI 55-62-69-76) - 4 courses</span></div>
-      <div class="tech-row"><span class="tech-key">Chords tab</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">getMandolinVoicing()</code>, every chord of the chord mode. A triad needs a fourth course: doubling the root, the fifth or the third (the last two cost a point) are all tried and the score picks, so the open shapes come out (G = 0-0-2-3, A = 2-2-4-5, C = 0-2-3-0). 7ths: all four tones. 5+ notes: jazz shell [root, 3rd, 7th, top extension]. Exhaustive permutation search, open strings allowed, span ≤ 5 fretted frets, scored span × 8 + lowest fretted fret (×4 above fret 3).</span></div>
+      <div class="tech-row"><span class="tech-key">Chords tab</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">getMandolinVoicing()</code>, every chord of the chord mode. A triad needs a fourth course: doubling the root, the fifth or the third (the last two cost a point) are all tried and the score picks, so the open shapes come out (G = 0-0-2-3, A = 2-2-4-0, C = 0-2-3-3). 7ths: all four tones. 5+ notes: jazz shell [root, 3rd, 7th, top extension]. Exhaustive permutation search, open strings allowed, span ≤ 5 fretted frets, scored span × 8 + lowest fretted fret (×4 above fret 3).</span></div>
     </div>
 
     <div class="tech-section">
@@ -13239,10 +13336,10 @@ document.getElementById('all-degrees').addEventListener('click', e => {
       <div class="tech-row"><span class="tech-key">Chord list playback</span><span class="tech-val">Chords › List cards: ▶ plays the chord in root position (notes 8 ms apart), the arpeggio button plays it up at 220 ms a note; always piano, via <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">playMidiNote()</code>. Instrument diagrams have their own buttons (Chord Sound above).</span></div>
       <div class="tech-row"><span class="tech-key">Scale playback</span><span class="tech-val">Play button inside the staff SVG (<code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">&lt;g class="staff-play-circle"&gt;</code>); notes queued one by one at 380 ms, pitches taken from the scale intervals; pause clears the queue and releases the sampler.</span></div>
       <div class="tech-row"><span class="tech-key">Composition player</span><span class="tech-val">Sound: piano, guitar, mandolin or banjo (the last two through <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">compStringSampler()</code>, a Tone.Sampler look-alike on the recordings: notes lifted an octave on mandolin, any still out of range moved by octaves, a pitch struck twice at the same instant played once; piano if the recordings fail). <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">Tone.Transport</code>-based scheduling - enables accurate loop, stop, and live update. <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">_compPlayGen</code> counter cancels stale callbacks after stop. <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">compPendingRestart</code> flag triggers seamless loop restart when chords change during playback.</span></div>
-      <div class="tech-row"><span class="tech-key">Note value / timing</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">stepDur = beatDur × 4 / noteVal</code>. Arp mode: fixed step interval at noteVal rate with swing offset on odd steps. Full mode: strum rate at noteVal, velocity from strum pattern (cycling).</span></div>
+      <div class="tech-row"><span class="tech-key">Note value / timing</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">stepDur = beatDur × 4 / noteVal</code>. Arp mode: fixed step interval at noteVal rate with swing offset on odd steps. Swing in strums and drums delays the "and" of each beat only, by half a beat × swing / 200, so quarter and sixteenth hits stay on the grid. Full mode: strum rate at noteVal, velocity from strum pattern (cycling).</span></div>
       <div class="tech-row"><span class="tech-key">Strum patterns</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">STRUM_PATTERNS</code> object - each pattern defines beat arrays with <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">{d, a, g}</code> flags (downstroke, accent, ghost). <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">getStrumDurations(dur, beats)</code> converts to hit objects with velocity (accent=1.0, normal=0.72, up=0.48, ghost=0.22).</span></div>
       <div class="tech-row"><span class="tech-key">Drums</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">DRUM_PATTERNS</code> - 9 styles (Rock/Funk/Jazz/Bossa/Waltz/Ballad/Reggae/HiHat/Click), each with bpm+subdiv+beat arrays. Synthesised entirely via Web Audio API: <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">_synthKick</code> (sub+punch), <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">_synthSnare</code> (dual bandpass), <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">_synthHihat</code> (HP 8.5 kHz), <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">_synthRide</code>, <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">_synthClap</code> (3 layered bursts). Auto mode maps strum pattern name to matching drum style.</span></div>
-      <div class="tech-row"><span class="tech-key">Improv suggestions</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">getImprovSuggestions(chord)</code> - quality-first regex matching against <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">classifyChord()</code> output strings. No degree-based lookup - scale choice is determined by chord type (dom7→Mixolydian/Altered, Δ7→Ionian/Lydian, m7→Dorian, ø7→Locrian/Locrian♯2, etc.).</span></div>
+      <div class="tech-row"><span class="tech-key">Improv suggestions</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">getImprovSuggestions(chord)</code> - quality-first regex matching against <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">classifyChord()</code> output strings. No degree-based lookup - scale choice is determined by chord type (dom7→Mixolydian/Bebop Dominant/Lydian Dominant, Δ7→Ionian/Lydian, m7→Dorian, ø7→Locrian/Locrian♯2, etc.).</span></div>
       <div class="tech-row"><span class="tech-key">MusicXML import</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">compImportMusicXML()</code> - imports a Guitar Pro / partwise MusicXML export into a composition with chords + <em>exact groove</em>. <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">_parseMusicXMLDoc()</code> walks measures via <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">DOMParser</code> (no library), tracking divisions/backup/forward for onset times. Each onset becomes a per-chord <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">rhythm:[{at,dur,vel,midis}]</code> capturing the <em>actual notes</em> played (preserving bass/chord alternation), played back by a dedicated branch in <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">scheduleChords</code>. Duplicate TAB staff skipped; <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">octave-change</code> transpose applied; consecutive identical chords merged. Percussion part parsed into an absolute-beat <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">drumTrack</code> (<code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">_parseDrumTrack</code> → GP instrument names mapped to kick/snare/hat/ride synths). Multi-part exports (drums/solo/bass/comp) show a part chooser - <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">_pickBestPartId()</code> defaults to the most chordal pitched part and excludes <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">&lt;unpitched&gt;</code> drum tracks. Chords from <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">&lt;harmony&gt;</code> labels used verbatim; otherwise detected per half-bar by <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">_matchChordFromPcs()</code> - a pool scorer (over <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">buildAllKeysChordPool()</code>) tolerant of omitted 5ths, so altered guitar voicings like G7♭9♭13 (no 5th) name correctly.</span></div>
       <div class="tech-row"><span class="tech-key">Chord octave spread</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">spreadChordOctaves()</code> - stacks the chord upward from its root in the C3 octave, so chord cards sound in root position.</span></div>
       <div class="tech-row"><span class="tech-key">iOS/PWA unlock</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">Tone.start()</code> on first user gesture; <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">sampler.releaseAll()</code> on stop.</span></div>
@@ -13259,7 +13356,7 @@ document.getElementById('all-degrees').addEventListener('click', e => {
       <div class="tech-row"><span class="tech-key">Instrument icons</span><span class="tech-val">Guitar, mandolin and banjo are three <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">&lt;symbol&gt;</code>s at the top of <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">&lt;body&gt;</code> (nopixel's silhouettes from the Noun Project, turned 40°, viewBox cropped to the shape), drawn through <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">&lt;use&gt;</code> by the view tabs (13 px) and the phone bottom bar (22 px). Fill is <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">currentColor</code>, so they follow the tab's muted / gold colour.</span></div>
       <div class="tech-row"><span class="tech-key">Theme</span><span class="tech-val">Dark mode only; CSS custom properties on <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">:root</code>; CoF SVG uses hardcoded dark-palette colours</span></div>
       <div class="tech-row"><span class="tech-key">Responsive</span><span class="tech-val">Whole UI rendered at zoom 1.25 above 700 px, zoom 1 below; two-column layout from 1125 px; composition modal switches to its phone layout at 750 px; landscape-mobile at max-height: 500 px; pinch-zoom allowed</span></div>
-      <div class="tech-row"><span class="tech-key">Phone layout</span><span class="tech-val">Everything under <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">@media (max-width: 700px)</code> plus a JS block (<code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">syncPhoneBar()</code> after every view render): sticky top bar <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">#m-top</code> (‹ key ›, scale, app-icon menu) and degree rail built from the view's <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">.degree-section</code>s, bottom bar <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">#m-nav</code>, Key &amp; scale and menu sheets. The bars and the menu click the desktop controls, so there is one implementation of each action. Chord diagrams two degree sections per row (<code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">m-grid2</code>, not for arpeggios, scales, Alt. Dom or piano), bigger dot letters drawn by <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">makeChordDiagram</code> on a phone, left panel at <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">zoom: 1.2</code>; nothing under 12 px, buttons ≥ 40 px.</span></div>
+      <div class="tech-row"><span class="tech-key">Phone layout</span><span class="tech-val">Everything under <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">@media (max-width: 700px)</code> plus a JS block (<code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">syncPhoneBar()</code> after every view render): sticky top bar <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">#m-top</code> (‹ key ›, scale, app-icon menu) and degree rail built from the view's <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">.degree-section</code>s, bottom bar <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">#m-nav</code>, Key &amp; scale and menu sheets. The bars and the menu click the desktop controls, so there is one implementation of each action. Chord diagrams two degree sections per row (<code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">m-grid2</code>, not for arpeggios, scales, Alt. Dom or piano), bigger dot letters drawn by <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">makeChordDiagram</code> on a phone, left panel at <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">zoom: 1.2</code>; nothing under 12 px, the buttons of the two bars ≥ 40 px.</span></div>
     </div>
 
     <div class="tech-section">
@@ -13273,13 +13370,13 @@ document.getElementById('all-degrees').addEventListener('click', e => {
       <div class="tech-section-title">PWA &amp; Offline</div>
       <div class="tech-row"><span class="tech-key">Versioning</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">window.APP_VERSION</code> is the single source: the worker registers as <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">sw.js?v=</code> + version, derives its cache name from it, and the Version row above is written from it. A deploy is one edit.</span></div>
       <div class="tech-row"><span class="tech-key">Caches</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">harmonic-atlas-&lt;version&gt;</code> = the app shell, precached one file at a time with <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">cache: 'reload'</code> (never a stale copy from the HTTP cache), replaced on every deploy. <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">harmonic-atlas-runtime</code> = Tone.js, fonts, piano and guitar samples (stale-while-revalidate) and the app's mandolin / banjo samples (cache-first, a rebuilt set bumps its <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">rev</code> in <code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">SAMPLE_SETS</code>); it survives deploys so a new version does not download every sample again.</span></div>
-      <div class="tech-row"><span class="tech-key">Page loads</span><span class="tech-val">Network first, so a deploy shows at once, but the cached page answers after 3 s on a weak connection while the network copy refreshes the cache for next time.</span></div>
+      <div class="tech-row"><span class="tech-key">Page loads</span><span class="tech-val">Network first, so a deploy shows at once, but the cached page answers after 3 s on a weak connection while the network copy refreshes the cache for next time, and also when the server answers with an error. A new version installs only once its page is safely cached.</span></div>
       <div class="tech-row"><span class="tech-key">Install</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">manifest.json</code> with any and maskable icons (a Tonnetz: C major in gold, its three minor neighbours in violet), apple-touch icon and favicon.</span></div>
     </div>
 
     <div class="tech-section">
       <div class="tech-section-title">Tests</div>
-      <div class="tech-row"><span class="tech-key">Engine tests</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">node tests/engine.test.js</code>, no dependencies: loads the first script of this page in a Node VM with a stand-in DOM and checks the engine <em>by name</em> - spelling, chord names, guitar / mandolin / banjo shapes (C = x32010, G big chop = 7-5-2-3), piano fingerings and voicings, the notes each diagram plays and the tuning of the synthesised strings, the tuner (presets, detection, plucked strings through a simulated phone mic), the Tonnetz, and the links. 115 checks, run before every deploy. Named checks, because the v74 grips passed every invariant test while the two most important chop shapes were missing.</span></div>
+      <div class="tech-row"><span class="tech-key">Engine tests</span><span class="tech-val"><code style="background:rgba(255,255,255,.06);padding:1px 4px;border-radius:2px;font-size:10px">node tests/engine.test.js</code>, no dependencies: loads the two scripts of this page in a Node VM with a stand-in DOM and checks the engine <em>by name</em> - spelling, chord names, guitar / mandolin / banjo shapes (C = x32010, G big chop = 7-5-2-3), piano fingerings and voicings, the notes each diagram plays and the tuning of the synthesised strings, the tuner (presets, detection, plucked strings through a simulated phone mic), the Tonnetz, the composer (chord search, swing, imports), and the links. 136 checks, run before every deploy. Named checks, because the v74 grips passed every invariant test while the two most important chop shapes were missing.</span></div>
     </div>
 
     <div class="tech-section">
@@ -13633,7 +13730,7 @@ document.getElementById('all-degrees').addEventListener('click', e => {
       </div>
       <div class="guide-tip">
         <span class="guide-tip-icon">🎹</span>
-        <span class="guide-tip-text">Chord symbols follow standard jazz notation. The interval line below each chord name gives each tone's interval from the root (1 · ♭3 · 5 · ♭7), so you can check the voicing on any instrument. The chord mode drives the cards, the Tonnetz and the chord diagrams of every instrument; Guitar › Arpeggios, Shell, Drop 2 and Drop 3 always work on seventh chords (see Chord Views).</span>
+        <span class="guide-tip-text">Chord symbols follow standard jazz notation. The interval line below each chord name gives each tone's interval from the root (1 · ♭3 · 5 · ♭7), so you can check the voicing on any instrument. The chord mode drives the cards, the Tonnetz and the chord diagrams of every instrument; Guitar › Arpeggios, Shell, Drop 2 and Drop 3 work on seventh chords, so they need 7ths or one of the Secondary modes (see Chord Views).</span>
       </div>
     </section>
 
@@ -13720,7 +13817,7 @@ document.getElementById('all-degrees').addEventListener('click', e => {
       </div>
       <div class="guide-tip">
         <span class="guide-tip-icon">🎷</span>
-        <span class="guide-tip-text"><strong>Arpeggios, Shell, Drop 2 and Drop 3 always use seventh chords</strong>, whatever the chord mode: the scale's own 7ths, or the secondary dominants / secondary diminished 7ths when one of those two modes is on.</span>
+        <span class="guide-tip-text"><strong>Arpeggios, Shell, Drop 2 and Drop 3 use seventh chords</strong>: pick 7ths for the scale's own chords, or Secondary Dominants, Diminished or Subdominants for those. In the other chord modes these tabs are greyed out.</span>
       </div>
       <div class="guide-kv">
         <span class="guide-kv-key">Mandolin</span>
@@ -13728,7 +13825,7 @@ document.getElementById('all-degrees').addEventListener('click', e => {
       </div>
       <div class="guide-kv" style="margin-left:18px">
         <span class="guide-kv-key">Chords</span>
-        <span class="guide-kv-val">A mandolin chord diagram for each chord of the current chord mode, open strings allowed, so the first-position shapes appear (G = 0-0-2-3, A = 2-2-4-5). A triad has four courses to fill: the root, the fifth or the third is doubled, whichever gives the most natural shape. From 9ths up the grip keeps the root, third, seventh and top extension. Click to zoom.</span>
+        <span class="guide-kv-val">A mandolin chord diagram for each chord of the current chord mode, open strings allowed, so the first-position shapes appear (G = 0-0-2-3, A = 2-2-4-0). A triad has four courses to fill: the root, the fifth or the third is doubled, whichever gives the most natural shape. From 9ths up the grip keeps the root, third, seventh and top extension. Click to zoom.</span>
         <span class="guide-kv-key">Scale</span>
         <span class="guide-kv-val">Full fretboard scale map for mandolin. Swipe horizontally on mobile.</span>
         <span class="guide-kv-key">Chop</span>
@@ -13860,7 +13957,7 @@ document.getElementById('all-degrees').addEventListener('click', e => {
           <div class="guide-section-title">Pivot Chord Finder</div>
         </div>
       </div>
-      <p class="guide-p">Pick a target key and scale (the dominant key is preselected) and the panel lists the triads the two scales share, each with its numeral in both: <em>Am · vi in Major ↔ ii in G Major</em>. Play the chord as a degree of the first key, then treat it as a degree of the new one: that is a pivot modulation.</p>
+      <p class="guide-p">Pick a target key and scale (the dominant key is preselected and follows the main key until you choose another) and the panel lists the triads the two scales share, each with its numeral in both: <em>Am · vi in Major ↔ ii in G Major</em>. Play the chord as a degree of the first key, then treat it as a degree of the new one: that is a pivot modulation.</p>
     </section>
 
     <!-- INTERVAL EAR TRAINING -->
@@ -13903,7 +14000,7 @@ document.getElementById('all-degrees').addEventListener('click', e => {
         <span class="guide-kv-key">+ New</span>
         <span class="guide-kv-val">Creates a blank composition. Give it a title by clicking the name field; <strong>Delete</strong> removes it, after asking.</span>
         <span class="guide-kv-key">Presets</span>
-        <span class="guide-kv-val">I-V-vi-IV, I-IV-V, I-vi-IV-V, ii-V-I, i-♭VII-♭VI-♭VII and I-III-IV-iv, built from the current key. Each appears only when the scale gives exactly those numerals. A preset replaces the chords of the composition (it asks first when there are chords to lose).</span>
+        <span class="guide-kv-val">I-V-vi-IV, I-IV-V, I-vi-IV-V, ii-V-I, i-♭VII-♭VI-♭VII and I-III-IV-iv, built from the current key. The first four appear only when the scale gives exactly those numerals; the last two borrow chords and are offered everywhere. A preset replaces the chords of the composition (it asks first when there are chords to lose).</span>
         <span class="guide-kv-key">Search bar</span>
         <span class="guide-kv-val">Type any chord name (e.g. "Cm7", "Fmaj7", "F#7b13"; b and # stand for ♭ and ♯) to find and add chords, in or out of the key.</span>
         <span class="guide-kv-key">⇪ Share / ⇩ Import</span>
@@ -13935,7 +14032,7 @@ document.getElementById('all-degrees').addEventListener('click', e => {
         <span class="guide-kv-key">◀ ▶</span>
         <span class="guide-kv-val">Reorder chords within the composition without stopping playback.</span>
         <span class="guide-kv-key">≈</span>
-        <span class="guide-kv-val">Substitution ideas for this chord (sus, relative major / minor, tritone, augmented and diminished subs for a dominant, half-step approach); click one to replace the chord with it.</span>
+        <span class="guide-kv-val">Substitution ideas for this chord (sus, relative major / minor, tritone, augmented and diminished subs for a dominant, half-step approach); click one to add it after this chord.</span>
         <span class="guide-kv-key">×</span>
         <span class="guide-kv-val">Removes the chord.</span>
         <span class="guide-kv-key">Compact</span>
@@ -13953,9 +14050,9 @@ document.getElementById('all-degrees').addEventListener('click', e => {
       <p class="guide-p" style="margin-bottom:6px"><strong>Playback</strong></p>
       <div class="guide-kv">
         <span class="guide-kv-key">BPM</span><span class="guide-kv-val">40–240. Changes take effect at the next loop cycle.</span>
-        <span class="guide-kv-key">Loop</span><span class="guide-kv-val">Cycles indefinitely. Adding, removing, or reordering chords during playback takes effect at the next cycle - no need to stop.</span>
+        <span class="guide-kv-key">Loop</span><span class="guide-kv-val">Cycles indefinitely. Adding, removing, or reordering chords during playback takes effect at the next cycle - no need to stop. Loop itself can be switched on or off while playing.</span>
         <span class="guide-kv-key">Strum</span><span class="guide-kv-val">Rhythmic feel for the whole composition: Straight, Folk, Rock, Ballad, Bossa, Waltz, Funk, Reggae.</span>
-        <span class="guide-kv-key">Swing</span><span class="guide-kv-val">Straight / Light / Medium / Hard - delays off-beat notes to create swing or shuffle feel.</span>
+        <span class="guide-kv-key">Swing</span><span class="guide-kv-val">Straight / Light / Medium / Hard - delays the "and" of each beat to create swing or shuffle feel.</span>
         <span class="guide-kv-key">Drums</span><span class="guide-kv-val">Synthesized drum pattern (Web Audio API). Style selector: Auto (matches strum pattern), Rock, Funk, Jazz, Bossa, Waltz, Ballad, Reggae, Hi-hat, Click, plus Imported for a MusicXML drum track.</span>
         <span class="guide-kv-key">Sound</span><span class="guide-kv-val"><strong>Piano</strong> - Salamander Grand Piano samples. <strong>Guitar</strong> - real acoustic guitar samples (loads on first use). <strong>Mandolin</strong>, <strong>Banjo</strong> - Philharmonia recordings; chords sit in the instrument's own register (an octave up on mandolin) and the bass doubling folds into the chord.</span>
       </div>
@@ -14096,7 +14193,7 @@ document.getElementById('all-degrees').addEventListener('click', e => {
         <span class="guide-kv-key">Menu</span>
         <span class="guide-kv-val">The circle of fifths on top (it leads to the full circle and the tools under it: relationships, cadences, substitutions, pivots, ear training), then Composer, Tuner, Compare scales, Jazz resources, this guide, Technical details, and your History.</span>
         <span class="guide-kv-key">Chord modes</span>
-        <span class="guide-kv-val">One row of chips under the bar. Nothing on the main screen is smaller than 12 px, and buttons are at least 40 px.</span>
+        <span class="guide-kv-val">One row of chips under the bar. Nothing on the main screen is smaller than 12 px, and the main buttons are at least 40 px high.</span>
         <span class="guide-kv-key">Tonnetz</span>
         <span class="guide-kv-val">Fills the screen without scrolling: the map between the sub-tabs and the inspector sheet, Undo and Clear in its top-left corner, the layers in its top-right corner. Pull the sheet up for the Chord and Progression tabs.</span>
       </div>
@@ -14115,7 +14212,7 @@ document.getElementById('all-degrees').addEventListener('click', e => {
       </div>
       <div class="guide-kv">
         <span class="guide-kv-key">Shareable link</span>
-        <span class="guide-kv-val">The address bar always holds the key, the scale, the chord mode and the view (and the full-screen Tonnetz). Copy it to share exactly what you see, or bookmark it; reloading the page keeps you where you were.</span>
+        <span class="guide-kv-val">The address bar always holds the key, the scale, the chord mode and the view (and the full-screen Tonnetz). Copy it to share what you see, or bookmark it (the negative-harmony switch and the scale comparison are not in the link); pasting a link in an open tab works too; reloading the page keeps you where you were.</span>
         <span class="guide-kv-key">Saved here</span>
         <span class="guide-kv-val">Your compositions, the History list, the Steps toggle, the reading status of the Jazz Resources and the tuner settings stay in this browser, on this device. To move compositions, use Share / Import or Export all / Restore.</span>
         <span class="guide-kv-key">Reset preferences</span>
@@ -14332,7 +14429,10 @@ function _escHtml(s) {
 }
 
 function compLoad() {
-  try { return JSON.parse(localStorage.getItem(COMP_KEY) || '[]'); } catch(e) { return []; }
+  try {
+    const list = JSON.parse(localStorage.getItem(COMP_KEY) || '[]');
+    return Array.isArray(list) ? list.filter(c => c && Array.isArray(c.chords)) : [];
+  } catch(e) { return []; }
 }
 // localStorage holds ~5 MB shared with the other apps on this origin, and an
 // imported MusicXML piece can weigh a megabyte: a failed write is reported, not
@@ -14380,12 +14480,13 @@ function compImportAllPrompt() {
       const list = Array.isArray(data) ? data : (data && data.compositions);
       if (!Array.isArray(list)) { _compToast('Not a Harmonic Atlas backup.', true); return; }
       const comps = compLoad();
-      const known = new Set(comps.map(c => JSON.stringify([c.title, c.chords])));
+      const keyOf = c => JSON.stringify([c.title, c.chords]);
+      const known = new Set(comps.map(_sanitizeComp).filter(Boolean).map(keyOf));
       let added = 0;
       list.forEach(raw => {
         const p = _sanitizeComp(raw);
         if (!p) return;
-        if (known.has(JSON.stringify([p.title, p.chords]))) return;   // already here
+        if (known.has(keyOf(p))) return;   // already here
         comps.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2), ...p, createdAt: Date.now() });
         added++;
       });
@@ -14458,14 +14559,14 @@ function _sanitizeChord(ch) {
   if (!name || !pcs.length) return null;
   const out = {
     name, sym: _shortStr(ch.sym, 24), roman: _shortStr(ch.roman, 24), notes, pcs,
-    quality: _shortStr(ch.quality, 60), beats: _clampNum(ch.beats, 0.25, 64, 4),
+    quality: _shortStr(ch.quality, 60), beats: _clampNum(ch.beats, 0.25, 4096, 4),
     noteVal: [1, 2, 4, 8, 16].includes(+ch.noteVal) ? +ch.noteVal : 4,
     playMode: ch.playMode === 'arp' ? 'arp' : 'full',
     arpPattern: ['up', 'down', 'updown', 'downup'].includes(ch.arpPattern) ? ch.arpPattern : 'up',
   };
   if (ch.category) out.category = _shortStr(ch.category, 24);
-  if (Array.isArray(ch.rhythm)) out.rhythm = ch.rhythm.filter(h => h && typeof h === 'object').slice(0, 512).map(h => {
-    const r = { at: _clampNum(h.at, 0, 64, 0), dur: _clampNum(h.dur, 0.01, 64, 1), vel: _clampNum(h.vel, 0, 1, 0.7) };
+  if (Array.isArray(ch.rhythm)) out.rhythm = ch.rhythm.filter(h => h && typeof h === 'object').slice(0, 8192).map(h => {
+    const r = { at: _clampNum(h.at, 0, 4096, 0), dur: _clampNum(h.dur, 0.01, 4096, 1), vel: _clampNum(h.vel, 0, 1, 0.7) };
     if (Array.isArray(h.midis)) r.midis = h.midis.map(Number).filter(m => Number.isInteger(m) && m >= 0 && m < 128).slice(0, 12);
     return r;
   });
@@ -14477,12 +14578,12 @@ function _sanitizeComp(p) {
   return {
     title: _shortStr(p.title, 120) || 'Imported',
     text: _shortStr(p.text, 5000),
-    chords: p.chords.slice(0, 256).map(_sanitizeChord).filter(Boolean),
+    chords: p.chords.slice(0, 4000).map(_sanitizeChord).filter(Boolean),
     bpm: Math.round(_clampNum(p.bpm, 40, 240, 90)),
     loop: !!p.loop,
     drums: !!p.drums,
     drumsStyle: word(p.drumsStyle, 'auto'),
-    drumTrack: Array.isArray(p.drumTrack) ? p.drumTrack.filter(h => h && /^[a-z]{2,12}$/.test(h.type)).slice(0, 8192)
+    drumTrack: Array.isArray(p.drumTrack) ? p.drumTrack.filter(h => h && /^[a-z]{2,12}$/.test(h.type)).slice(0, 100000)
       .map(h => ({ at: _clampNum(h.at, 0, 100000, 0), type: h.type, vel: _clampNum(h.vel, 0, 1, 0.7) })) : undefined,
     drumShift: _clampNum(p.drumShift, 0, 100000, 0),
     sound: ['guitar', 'mandolin', 'banjo'].includes(p.sound) ? p.sound : 'piano',
@@ -14509,6 +14610,8 @@ function showCompCodeModal({ heading, hint, value, editable, actionLabel, onActi
   const overlay = document.createElement('div');
   overlay.style.cssText = `position:fixed;inset:0;z-index:calc(var(--z-top) + 10);background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;`;
   const box = document.createElement('div');
+  box.setAttribute('role', 'alertdialog');
+  box.setAttribute('aria-label', heading);
   box.style.cssText = `background:#141820;border:1px solid #2e3440;border-radius:4px;padding:20px 22px;max-width:460px;width:92vw;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 40px rgba(0,0,0,.6);`;
   const h = document.createElement('div');
   h.style.cssText = `font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--text);`;
@@ -14602,6 +14705,13 @@ function _matchChordFromPcs(pcs, preferRoot) {
   const played = new Set(pcs.map(p => ((p % 12) + 12) % 12));
   if (!played.size) return null;
   const pref = preferRoot == null ? null : ((preferRoot % 12) + 12) % 12;
+  // Two notes a fifth apart are a power chord, not a sus2 with a note missing.
+  const fifth = played.size === 2 && [...played].find(pc => played.has((pc + 7) % 12));
+  if (Number.isInteger(fifth)) {
+    const name = pcToName(fifth);
+    const top  = rootOnLetter(name, 4, (fifth + 7) % 12);
+    return { name, sym: '5', roman: name + '5', notes: [name, top], pcs: [fifth, (fifth + 7) % 12], quality: 'Power chord' };
+  }
   let best = null, bestScore = -1e9;
   for (const cand of _compChordPool()) {
     const cps  = cand.pcs.map(p => ((p % 12) + 12) % 12);
@@ -14782,8 +14892,7 @@ function _parseMusicXMLDoc(doc, partId) {
   const score = doc.getElementsByTagName('score-partwise')[0];
 
   const title = (doc.getElementsByTagName('work-title')[0]?.textContent
-              || doc.getElementsByTagName('movement-title')[0]?.textContent
-              || doc.getElementsByTagName('part-name')[0]?.textContent || '').trim();
+              || doc.getElementsByTagName('movement-title')[0]?.textContent || '').trim();
 
   let bpm = 0;
   const snd = [...doc.getElementsByTagName('sound')].find(s => s.getAttribute('tempo'));
@@ -14922,6 +15031,8 @@ function compImportMusicXML(doc, filename, partId) {
       const bass = inSeg.reduce((a, b) => (b.midi < a.midi ? b : a)).pc;
       segs.push({ start, end, root: bass, pcs: [...new Set(inSeg.map(n => n.pc))], raw: true });
     }
+    // A half bar with no new onset is the previous chord still ringing: give it that time.
+    segs.forEach((seg, i) => { seg.end = i + 1 < segs.length ? segs[i + 1].start : Math.max(seg.end, nSeg * half); });
   }
 
   // 2) Identify each segment's chord and merge adjacent identical ones.
@@ -14929,7 +15040,7 @@ function compImportMusicXML(doc, filename, partId) {
   segs.forEach(seg => {
     const m = _matchChordFromPcs(seg.pcs, seg.root)
       || { name: pcToName(seg.root), sym: '', roman: '', notes: [pcToName(seg.root)], pcs: seg.pcs, quality: 'Unknown' };
-    const root = ((seg.root % 12) + 12) % 12;
+    const root = noteNameToPc(m.name);
     const prev = merged[merged.length - 1];
     // Merge consecutive identical chords (e.g. 2×4 beats of the same chord → one 8-beat card).
     if (prev && prev._sym === m.sym && prev._root === root) prev.end = seg.end;
@@ -14975,7 +15086,7 @@ function compImportMusicXML(doc, filename, partId) {
   };
   const comps = compLoad();
   comps.unshift(comp);
-  compSave(comps);
+  if (!compSave(comps)) throw new Error('browser storage is full. Use Export all, then delete a large composition.');
   comp._detected = detected;
   return comp;
 }
@@ -15021,6 +15132,8 @@ function _showPartChooser(parts, defaultId, onPick) {
   const overlay = document.createElement('div');
   overlay.style.cssText = `position:fixed;inset:0;z-index:calc(var(--z-top) + 12);background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;`;
   const box = document.createElement('div');
+  box.setAttribute('role', 'alertdialog');
+  box.setAttribute('aria-label', 'Which part holds the chords?');
   box.style.cssText = `background:#141820;border:1px solid #2e3440;border-radius:4px;padding:20px 22px;max-width:420px;width:92vw;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 40px rgba(0,0,0,.6);`;
   const h = document.createElement('div');
   h.style.cssText = `font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--text);`;
@@ -15095,14 +15208,16 @@ function closeCompositions() {
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   if (_compReturnFocus && _compReturnFocus.focus) _compReturnFocus.focus();
 }
-// Escape closes the tool, unless a dialog of its own (confirm, code, popover) is on top.
+// Escape closes the ≈ list first. It closes the tool, unless a dialog of its own (confirm, code, popover) is on top.
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || !document.getElementById('comp-overlay').classList.contains('open')) return;
-  if (document.querySelector('[role=alertdialog], .slot-sub-popover, #comp-chord-edit-pop')) return;
+  if (_subPopover) { closeSubPopover(); return; }
+  if (document.querySelector('[role=alertdialog], #comp-chord-edit-pop')) return;
   closeCompositions();
 });
 
 function compSelectId(id) {
+  if (id !== compActiveId) compStopPlayback();   // Stop drives the composition on screen
   compActiveId = id;
   compRenderList();
   const comp = compLoad().find(c => c.id === id);
@@ -15236,7 +15351,37 @@ function buildAllKeysChordPool() {
 
 // Shared chord-search matcher (used by the add-search bar and the card editor).
 // Treats typed b/# as ♭/♯, falls back to subsequence, and ranks exact first.
+// The ways a chord gets typed, turned into the symbols used here: Cmaj7, CM7 and
+// Cmaj9 to Δ, Cmin7 and C-7 to m, Cm7b5 to ø7, Cdim7 to °7, Caug to +.
+function compChordAlias(text) {
+  const m = text.replace(/♭/g, 'b').replace(/♯/g, '#').replace(/\s+/g, '').match(/^([A-Ga-g][b#]?)(.*)$/);
+  if (!m) return null;
+  const sym = m[2]
+    .replace(/^(minor|min|mi|-)/, 'm')
+    .replace(/^(m?)\(?(?:major|maj|Major|Maj|△|(?:MA|ma|M)(?=\d|$))/, '$1Δ')
+    .replace(/^(m?Δ7?)\)$/, '$1')
+    .replace(/^m7b5$/, 'ø7')
+    .replace(/^(dim|o)(?=7?$)/, '°')
+    .replace(/^aug$/, '+')
+    .replace(/^(aug7|\+7)$/, '7#5');
+  return { root: m[1][0].toUpperCase() + m[1].slice(1), sym };
+}
+
 function compMatchChords(pool, q) {
+  const typed = compChordAlias(q || '');
+  const alias = typed ? compRankChords(pool, typed.root + typed.sym) : [];
+  if (typed && typed.sym === 'Δ') alias.unshift(...compRankChords(pool, typed.root).filter(x => x.rank === 4));   // Cmaj is also plain C
+  if (alias.length && alias[0].rank >= 3) return alias.slice(0, 35).map(x => x.ch);
+  // A# or Gb: the pool may hold the chord under its other name.
+  const others = typed ? PITCH_CANDIDATES[noteNameToPc(typed.root)].filter(n => n !== typed.root) : [];
+  for (const name of others) {
+    const same = compRankChords(pool, name + typed.sym).filter(x => x.rank >= 3);
+    if (same.length) return same.slice(0, 35).map(x => x.ch);
+  }
+  return compRankChords(pool, q).slice(0, 35).map(x => x.ch);
+}
+
+function compRankChords(pool, q) {
   const normAcc = t => t.toLowerCase().replace(/♭/g, 'b').replace(/♯/g, '#');
   const subseq = (needle, hay) => {
     let i = 0;
@@ -15260,8 +15405,7 @@ function compMatchChords(pool, q) {
     }
     if (rank >= 0) scored.push({ ch, rank });
   }
-  scored.sort((a, b) => b.rank - a.rank);
-  return scored.slice(0, 35).map(x => x.ch);
+  return scored.sort((a, b) => b.rank - a.rank);
 }
 
 // Popover to replace an existing progression chord in place, keeping its
@@ -15658,7 +15802,6 @@ function compMobInit(comp) {
   compMobRenderStrip(comp);
   compMobUpdateStage(comp.chords?.[0] || null, 0);
   compMobSetTab(_mobActiveTab);
-  compMobUpdatePlayIcon(false);
   const mobBpm = document.getElementById('mob-bpm-input');
   if (mobBpm) mobBpm.value = comp.bpm || 90;
   const mobLoop = document.getElementById('mob-loop-btn');
@@ -15807,6 +15950,7 @@ function compRenderDetail(comp) {
   panel.querySelector('.comp-share-btn').addEventListener('click', () => compShare(comp.id));
   panel.querySelector('.comp-del-comp-btn').addEventListener('click', () => {
     showCompConfirm(`Delete composition "${comp.title || 'Untitled'}"?\nThis cannot be undone.`, 'Delete', () => {
+      compStopPlayback();
       compDelete(comp.id);
       compActiveId = null;
       compRenderList();
@@ -15825,13 +15969,7 @@ function compRenderDetail(comp) {
     if (compIsPlaying) compPendingRestart = true;
   });
   const mobLoopBtn = panel.querySelector('.comp-loop-btn');
-  mobLoopBtn?.addEventListener('click', () => {
-    const cur = compLoad().find(c => c.id === comp.id);
-    const next = !(cur?.loop);
-    compUpdate(comp.id, { loop: next });
-    mobLoopBtn.classList.toggle('active', next);
-    document.getElementById('comp-loop-btn')?.classList.toggle('active', next);
-  });
+  mobLoopBtn?.addEventListener('click', () => compToggleLoop(comp.id));
 
   // Chord search
   (() => {
@@ -15921,6 +16059,7 @@ function compRenderDetail(comp) {
     compUpdate(comp.id, { text: e.target.value });
   });
   compRenderTransport(comp);
+  compSyncTransport();
 }
 
 // The tool lays itself out for phone or desktop when a composition opens. Crossing
@@ -15963,7 +16102,9 @@ function compRenderTransport(comp) {
 
   const bpmInp = mk('input', { className:'comp-bpm-input', id:'comp-bpm-input', type:'number', min:'40', max:'240', value:comp.bpm||90 });
   bpmInp.addEventListener('change', e => {
-    compUpdate(comp.id, { bpm: parseInt(e.target.value)||90 });
+    const bpm = Math.min(240, Math.max(40, parseInt(e.target.value) || 90));
+    e.target.value = bpm;
+    compUpdate(comp.id, { bpm });
     if (compIsPlaying) compPendingRestart = true;
   });
   const bpmLbl = mk('span', {});
@@ -15972,12 +16113,7 @@ function compRenderTransport(comp) {
 
   const loop = mk('button', { className:'comp-loop-btn'+(comp.loop?' active':''), id:'comp-loop-btn', title:'Loop playback' },
     `<svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 3.5Q1 1 4 1h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M7 0l2 1.5L7 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M11 6.5Q11 9 8 9H3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M5 10.5l-2-1.5 2-1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Loop`);
-  loop.addEventListener('click', () => {
-    const cur = compLoad().find(c => c.id === comp.id);
-    const next = !(cur?.loop);
-    compUpdate(comp.id, { loop: next });
-    loop.classList.toggle('active', next);
-  });
+  loop.addEventListener('click', () => compToggleLoop(comp.id));
 
   const spacer = mk('div', {});
   spacer.style.flex = '1';
@@ -16082,7 +16218,7 @@ function compRenderChordRow(comp) {
     card.className = 'comp-chord-card';
     const mode  = ch.playMode   || 'full';
     const nv    = ch.noteVal    || 4;
-    const beats = _clampNum(ch.beats, 0.25, 64, 4);
+    const beats = _clampNum(ch.beats, 0.25, 4096, 4);
     const ap    = ch.arpPattern || 'up';
     const noteList = (ch.pcs || []).map(p => pcToName(((p % 12) + 12) % 12)).join(' · ');
     const nvLabels  = {1:'Whole',2:'Half',4:'Quarter',8:'Eighth',16:'16th'};
@@ -16142,6 +16278,8 @@ function compRenderChordRow(comp) {
         if (!c) return;
         c.chords.splice(i + 1, 0, { ...newChord, beats: 4, noteVal: 2, playMode: 'full', arpPattern: 'up' });
         compSave(comps);
+        compShiftLoopRange(i + 1, 1);
+        if (compIsPlaying) compPendingRestart = true;
         const updated = compLoad().find(c => c.id === comp.id);
         const row = document.getElementById('comp-chord-row');
         const wasCompact = row?.classList.contains('compact-mode');
@@ -16161,6 +16299,7 @@ function compRenderChordRow(comp) {
         if (j < 0 || j >= c.chords.length) return;
         [c.chords[i], c.chords[j]] = [c.chords[j], c.chords[i]];
         compSave(comps);
+        if (compIsPlaying) compPendingRestart = true;
         const row = document.getElementById('comp-chord-row');
         const wasCompact = row?.classList.contains('compact-mode');
         compRenderChordRow(c);
@@ -16201,32 +16340,26 @@ function compRenderChordRow(comp) {
       compSave(comps);
       if (compIsPlaying) compPendingRestart = true;
     });
-    card.querySelector('[data-action="dec"]').addEventListener('click', e => {
+    const changeBeats = next => e => {
       e.stopPropagation();
       const comps = compLoad();
       const c = comps.find(c => c.id === comp.id);
       if (!c) return;
-      c.chords[i].beats = Math.max(1, (c.chords[i].beats || 4) - 1);
+      const b = c.chords[i].beats = next(c.chords[i].beats || 4);
       compSave(comps);
-      card.querySelector('.comp-beat-val').textContent = c.chords[i].beats + 'b';
+      card.querySelector('.comp-beat-val').textContent = b + 'b';
+      card.querySelector('.cc-dur').textContent = `${b} ${b === 1 ? 'beat' : 'beats'}`;
+      compMobRenderStrip(c);
       if (compIsPlaying) compPendingRestart = true;
-    });
-    card.querySelector('[data-action="inc"]').addEventListener('click', e => {
-      e.stopPropagation();
-      const comps = compLoad();
-      const c = comps.find(c => c.id === comp.id);
-      if (!c) return;
-      c.chords[i].beats = Math.min(16, (c.chords[i].beats || 4) + 1);
-      compSave(comps);
-      card.querySelector('.comp-beat-val').textContent = c.chords[i].beats + 'b';
-      if (compIsPlaying) compPendingRestart = true;
-    });
+    };
+    card.querySelector('[data-action="dec"]').addEventListener('click', changeBeats(b => b <= 1 ? b : Math.max(1, b - 1)));
+    card.querySelector('[data-action="inc"]').addEventListener('click', changeBeats(b => b >= 16 ? b : Math.min(16, b + 1)));
     card.querySelector('.comp-chord-del').addEventListener('click', e => {
       e.stopPropagation();
       showCompConfirm(`Remove "${parts.display}" from this composition?`, 'Remove', () => {
         const comps = compLoad();
         const c = comps.find(c => c.id === comp.id);
-        if (c) { c.chords.splice(i, 1); compSave(comps); compRenderChordRow(c); compRenderList(); if (compIsPlaying) compPendingRestart = true; }
+        if (c) { c.chords.splice(i, 1); compSave(comps); compShiftLoopRange(i, -1); compRenderChordRow(c); compRenderList(); if (compIsPlaying) compPendingRestart = true; }
       });
     });
     // Click the card body → start (or jump) playback from this chord.
@@ -16384,13 +16517,35 @@ function getImprovSuggestions(chord) {
 
 let _compPlayGen = 0;
 let compPendingRestart = false;
+
+function compToggleLoop(id) {
+  const next = !compLoad().find(c => c.id === id)?.loop;
+  compUpdate(id, { loop: next });
+  document.querySelectorAll('.comp-loop-btn, #mob-loop-btn').forEach(b => b.classList.toggle('active', next));
+  if (compIsPlaying && !_compLoopRange) Tone.Transport.loop = next;   // takes effect on this pass
+}
+
+// Play and Stop exist twice (desktop bar, phone Edit tab): keep both in step.
+function compSyncTransport() {
+  document.querySelectorAll('.comp-play-btn').forEach(b => { b.disabled = compIsPlaying; });
+  document.querySelectorAll('.comp-stop-btn').forEach(b => { b.disabled = !compIsPlaying; });
+  compMobUpdatePlayIcon(compIsPlaying && !compIsPaused);
+}
+
+// A chord added or removed before the looped span moves that span along with it.
+function compShiftLoopRange(at, delta) {
+  if (!_compLoopRange) return;
+  if (at < _compLoopRange.start || (delta > 0 && at === _compLoopRange.start)) _compLoopRange.start += delta;
+  if (at <= _compLoopRange.end)  _compLoopRange.end   += delta;
+  if (_compLoopRange.end < _compLoopRange.start) _compLoopRange = null;
+}
 let _compTickRaf = null;
 let _improvRaf = null;
 let compIsPaused = false;
 let _compCurIdx = -1;
 let _compLoopRange = null;   // {start, end} inclusive chord indices when looping a span, else null
 
-function compStartPlayback(id, startIdx = 0, loopRange = null) {
+function compStartPlayback(id, startIdx = 0, loopRange = null, mobTab = 'play') {
   compStopPlayback();
   compPendingRestart = false;
   compIsPaused = false;
@@ -16401,7 +16556,7 @@ function compStartPlayback(id, startIdx = 0, loopRange = null) {
   const loopOn = loopRange && loopRange.start >= 0 && loopRange.end < comp.chords.length && loopRange.start <= loopRange.end;
   _compLoopRange = loopOn ? { start: loopRange.start, end: loopRange.end } : null;
   const playComp = loopOn ? { ...comp, chords: comp.chords.slice(loopRange.start, loopRange.end + 1), loop: true } : comp;
-  const realIdx = ci => loopOn ? loopRange.start + ci : ci;
+  const realIdx = ci => loopOn ? (_compLoopRange || loopRange).start + ci : ci;
   startIdx = loopOn ? 0 : Math.max(0, Math.min(startIdx | 0, comp.chords.length - 1));
   if (typeof Tone === 'undefined') { _compToast('Audio unavailable: Tone.js could not be loaded.'); return; }
   if (samplerFailed) { _compToast('Piano samples could not be loaded (offline?). Playback needs them once.'); return; }
@@ -16428,7 +16583,7 @@ function compStartPlayback(id, startIdx = 0, loopRange = null) {
       if (samplerFailed) { resetBtn(); _compToast('Piano samples could not be loaded (offline?).'); return; }
       if (samplerReady && (!needsGuitar || guitarSamplerReady || guitarSamplerFailed) && !stringsPending()) {
         resetBtn();
-        compStartPlayback(id, startIdx, loopRange);
+        compStartPlayback(id, startIdx, loopRange, mobTab);
       }
     };
     if (!samplerReady) _samplerReadyCbs.push(retry);
@@ -16563,7 +16718,7 @@ function compStartPlayback(id, startIdx = 0, loopRange = null) {
             const onBeat    = ((startE + e) % 2) === 0;
             const swingOff  = !onBeat ? eighthDur * swingRatio : 0;
             const jitter    = (Math.random() - 0.5) * 0.006;
-            const t         = tOffset + e * eighthDur + swingOff + jitter;
+            const t         = tOffset + Math.max(0, e * eighthDur + swingOff + jitter);
             if (CLAVE.has(cell)) {
               const vel     = cell === 0 ? 0.6 : 0.5;       // no hard accents — placement carries the feel
               const noteDur = Math.max(0.3, eighthDur * 2.4);
@@ -16695,8 +16850,8 @@ function compStartPlayback(id, startIdx = 0, loopRange = null) {
           if (patIdx >= pat.beats.length) continue;
           const e = pat.beats[patIdx];
           if (!e) continue;
-          const isOffbeat = s % 2 === 1;
-          const swingOff = (isOffbeat && progSwing > 0) ? subdivDur * (progSwing / 200) : 0;
+          const isOffbeat = s * 2 === subdiv;
+          const swingOff = isOffbeat ? (beatDur / 2) * (progSwing / 200) : 0;
           const t = beatStart + s * subdivDur + swingOff;
           const isDownbeat = (measureBeat === 0 && s === 0);
           if (e.k) Tone.Transport.schedule(time => { if (_compPlayGen!==gen) return; _synthKick(Tone.getContext().rawContext, time, e.k); }, t);
@@ -16713,13 +16868,10 @@ function compStartPlayback(id, startIdx = 0, loopRange = null) {
     const totalDur = scheduleChords(playComp);
     scheduleDrums(playComp);
 
-    if (playComp.loop) {
-      Tone.Transport.loop = true;
-      Tone.Transport.loopStart = 0;
-      Tone.Transport.loopEnd = totalDur;
-    } else {
-      Tone.Transport.loop = false;
-    }
+    // The loop points are always set, so the Loop button also works during playback.
+    Tone.Transport.loopStart = 0;
+    Tone.Transport.loopEnd = totalDur;
+    Tone.Transport.loop = !!playComp.loop;
 
     // Start from the requested chord: offset the transport to that chord's position.
     let startSeconds = 0;
@@ -16737,13 +16889,8 @@ function compStartPlayback(id, startIdx = 0, loopRange = null) {
     compIsPlaying = true;
     _acquireWakeLock();   // keep the screen awake during composition playback (mobile)
     document.getElementById('comp-modal')?.classList.add('comp-playing');
-    compMobSetTab('play');
-
-    const playBtn = document.getElementById('comp-play-btn');
-    const stopBtn = document.getElementById('comp-stop-btn');
-    if (playBtn) playBtn.disabled = true;
-    if (stopBtn) stopBtn.disabled = false;
-    compMobUpdatePlayIcon(true);
+    compMobSetTab(mobTab);
+    compSyncTransport();
 
     // Live improv readout: countdown to the next chord + progress bar fill
     {
@@ -16757,7 +16904,7 @@ function compStartPlayback(id, startIdx = 0, loopRange = null) {
         const idx = _compCurIdx;
         if (idx >= 0 && idx < ends.length) {
           const beatsLeft = Math.max(0, Math.ceil((ends[idx] - pos) / bd));
-          const next = playComp.chords[idx + 1] || (playComp.loop ? playComp.chords[0] : null);
+          const next = playComp.chords[idx + 1] || (Tone.Transport.loop ? playComp.chords[0] : null);
           const nextEl = document.getElementById('mob-stage-next');
           if (nextEl) nextEl.innerHTML = next
             ? `next&nbsp;<b>${_escHtml(_compChordParts(next).display)}</b>&nbsp;in&nbsp;<b>${beatsLeft} ${beatsLeft === 1 ? 'beat' : 'beats'}</b>`
@@ -16769,25 +16916,25 @@ function compStartPlayback(id, startIdx = 0, loopRange = null) {
     }
 
     // Live loop update: watch for pending changes and apply at next cycle boundary
-    if (playComp.loop) {
+    {
       (function tick() {
         if (!compIsPlaying || _compPlayGen !== gen) return;
-        if (compPendingRestart) {
+        if (compPendingRestart && Tone.Transport.loop) {
           const pos = Tone.Transport.seconds;
           const timeLeft = totalDur - pos;
           if (timeLeft < 0.22 && timeLeft >= 0) {
             compPendingRestart = false;
             setTimeout(() => {
               // The next pass starts the loop over, not at the chord the first pass started on.
-              if (compIsPlaying && _compPlayGen === gen) compStartPlayback(id, 0, loopRange);
+              if (compIsPlaying && _compPlayGen === gen) compStartPlayback(id, 0, _compLoopRange, _mobActiveTab);
             }, Math.max(0, timeLeft * 1000 - 20));
             return;
           }
         }
         _compTickRaf = requestAnimationFrame(tick);
       })();
-    } else {
       // On the Transport clock, so a paused phone or a mid-piece start still ends on the last chord.
+      // Never reached while looping: the loop jumps back before it.
       Tone.Transport.scheduleOnce(() => { setTimeout(() => { if (_compPlayGen === gen) compStopPlayback(); }, 0); }, totalDur + 0.3);
     }
   }).catch(() => {});
@@ -16815,11 +16962,7 @@ function compStopPlayback() {
   if (_improvRaf) { cancelAnimationFrame(_improvRaf); _improvRaf = null; }
   const progFill = document.getElementById('mob-prog-fill');
   if (progFill) progFill.style.width = '0%';
-  const playBtn  = document.getElementById('comp-play-btn');
-  const stopBtn  = document.getElementById('comp-stop-btn');
-  if (playBtn)  playBtn.disabled  = false;
-  if (stopBtn)  stopBtn.disabled  = true;
-  compMobUpdatePlayIcon(false);
+  compSyncTransport();
   compMobUpdateStage(null, -1);
   document.getElementById('comp-modal')?.classList.remove('comp-playing');
   if (_compRelayout) {
@@ -16864,12 +17007,7 @@ document.getElementById('mob-bpm-input').addEventListener('change', e => {
   if (deskBpm) deskBpm.value = bpm;
 });
 document.getElementById('mob-loop-btn').addEventListener('click', () => {
-  if (!compActiveId) return;
-  const cur = compLoad().find(c => c.id === compActiveId);
-  const next = !(cur?.loop);
-  compUpdate(compActiveId, { loop: next });
-  document.getElementById('mob-loop-btn').classList.toggle('active', next);
-  document.getElementById('comp-loop-btn')?.classList.toggle('active', next);
+  if (compActiveId) compToggleLoop(compActiveId);
 });
 // Wire compositions UI
 document.getElementById('comp-btn').addEventListener('click', openCompositions);
@@ -16878,10 +17016,7 @@ document.getElementById('comp-overlay').addEventListener('click', e => {
   if (e.target === document.getElementById('comp-overlay')) closeCompositions();
 });
 document.getElementById('comp-new-btn').addEventListener('click', () => {
-  const comp = compCreate();
-  compActiveId = comp.id;
-  compRenderList();
-  compRenderDetail(comp);
+  compSelectId(compCreate().id);
 });
 
 // ── Wake lock: keep screen on during playback ──────────────────────────────
@@ -16890,6 +17025,7 @@ async function _acquireWakeLock() {
   try {
     const lock = await navigator.wakeLock.request('screen');
     _releaseWakeLock();   // a second start must not leak the first lock
+    if (!compIsPlaying) { lock.release().catch(() => {}); return; }   // stopped while asking
     _wakeLock = lock;
   } catch(e){}
 }
@@ -17255,7 +17391,7 @@ window.addEventListener('resize', () => {
   function loadStatuses() {
     try { return JSON.parse(localStorage.getItem(RES_STATUS_KEY)) || {}; } catch { return {}; }
   }
-  function saveStatuses(s) { localStorage.setItem(RES_STATUS_KEY, JSON.stringify(s)); }
+  function saveStatuses(s) { prefSet(RES_STATUS_KEY, JSON.stringify(s)); }
   function getStatus(url) { return loadStatuses()[url] || 'unread'; }
   function cycleStatus(url) {
     const order = ['unread', 'pending', 'done'];
@@ -17596,13 +17732,17 @@ window.addEventListener('resize', () => {
     if (again) again.focus();
   });
   $('tn-auto').addEventListener('click', () => { locked = null; render(); });
-  $('tn-a4-dn').addEventListener('click', () => { st.a4 = Math.max(430, st.a4 - 1); save(); render(); });
-  $('tn-a4-up').addEventListener('click', () => { st.a4 = Math.min(450, st.a4 + 1); save(); render(); });
+  const newPitch = a4 => { st.a4 = a4; tuned.clear(); resetTrack(); save(); render(); };   // the ticks were for the old pitch
+  $('tn-a4-dn').addEventListener('click', () => { newPitch(Math.max(430, st.a4 - 1)); });
+  $('tn-a4-up').addEventListener('click', () => { newPitch(Math.min(450, st.a4 + 1)); });
 
   const setPill = (kind, txt) => { $('tn-pill').className = 'tn-pill ' + kind; $('tn-pill-txt').textContent = txt; };
 
   // ── audio ──
   let ctx = null, analyser = null, input = null, buf = null, stream = null, micSrc = null, sim = null, wake = null, raf = null, lastT = 0;
+  // Every start waits (permission, context): a second press, a Stop or closing the
+  // window in between makes the earlier start stale, and it must leave nothing running.
+  let gen = 0;
   async function ensureCtx() {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -17614,6 +17754,7 @@ window.addEventListener('resize', () => {
     await ctx.resume();
   }
   function stopAll(keepCtx) {
+    gen++;
     if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
     if (micSrc) { micSrc.disconnect(); micSrc = null; }
     if (sim) { clearInterval(sim.timer); sim.osc.stop(); sim.out.disconnect(); sim.env.disconnect(); sim = null; }
@@ -17627,22 +17768,35 @@ window.addEventListener('resize', () => {
   }
   async function startMic() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setPill('err', 'Needs HTTPS or localhost'); return; }
-    stopAll(true); await ensureCtx();
+    stopAll(true);
+    const mine = gen;
+    await ensureCtx();
+    if (mine !== gen) return;
+    let mic = null;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: {
+      mic = await navigator.mediaDevices.getUserMedia({ audio: {
         echoCancellation: false, noiseSuppression: false, autoGainControl: false,
         ...(st.device ? { deviceId: { exact: st.device } } : {}) } });
     } catch (e) {
+      if (mine !== gen) return;
       if (e.name === 'OverconstrainedError' && st.device) { st.device = ''; save(); return startMic(); }
+      ctx.suspend().catch(() => {});
       setPill('err', e.name === 'NotAllowedError' ? 'Mic blocked: allow it in the site settings' : e.name === 'NotFoundError' ? 'No microphone found' : 'Mic error: ' + e.name);
       return;
     }
-    if (!overlay.classList.contains('open')) { stream.getTracks().forEach(t => t.stop()); stream = null; return; }
+    if (mine !== gen) { mic.getTracks().forEach(t => t.stop()); return; }
+    stream = mic;
+    stream.getAudioTracks()[0].addEventListener('ended', () => {   // unplugged, or taken back by the system
+      if (stream === mic) { stopAll(); setPill('err', 'Microphone disconnected'); }
+    });
     micSrc = ctx.createMediaStreamSource(stream); micSrc.connect(input);
     setPill('on', 'Listening');
     $('tn-start').textContent = 'Stop'; $('tn-start').classList.add('stop');
-    try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
     listDevices(); resetTrack(); loop();
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      if (mine === gen) wake = lock; else lock.release().catch(() => {});
+    } catch (e) {}
   }
   async function listDevices() {
     const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audioinput');
@@ -17657,7 +17811,10 @@ window.addEventListener('resize', () => {
   // A plucked-ish tone that starts flat and walks into tune, string by string,
   // through the same detector as the mic.
   async function startDemo() {
-    stopAll(true); await ensureCtx();
+    stopAll(true);
+    const mine = gen;
+    await ensureCtx();
+    if (mine !== gen) return;
     const real = [], imag = [];
     for (let h = 0; h <= 12; h++) { real.push(0); imag.push(h ? 1 / Math.pow(h, 1.3) : 0); }
     const osc = ctx.createOscillator(); osc.setPeriodicWave(ctx.createPeriodicWave(real, imag));
@@ -17785,25 +17942,14 @@ window.addEventListener('resize', () => {
   if (el) el.innerHTML = window.APP_VERSION + ' &nbsp;·&nbsp; deployed ' + window.APP_DEPLOYED;
 })();
 
-// ── Service worker registration + update notification ──────────────────────
+// ── Service worker registration ──────────────────────
 // Registered BEFORE the sampler: initSampler() touches Tone, which lives on a CDN,
 // and a throw there used to abort the rest of this script and take the PWA
-// registration down with the audio.
+// registration down with the audio. No "update available" banner: the worker carries
+// this page's own version, so a new one only ever installs under an up-to-date page.
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js?v=' + window.APP_VERSION).then(reg => {
     if (reg.active) reg.update().catch(() => {}); // check for SW updates on every later load
-    reg.addEventListener('updatefound', () => {
-      const nw = reg.installing;
-      nw && nw.addEventListener('statechange', () => {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-          const banner = document.createElement('div');
-          banner.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--gold);color:var(--text);padding:10px 18px;border-radius:6px;font-size:12px;z-index:9999;display:flex;align-items:center;gap:12px;box-shadow:0 4px 20px rgba(0,0,0,.5);font-family:IBM Plex Mono,monospace';
-          banner.innerHTML = '🔄 Update available — <button style="background:var(--gold);color:#111;border:none;padding:4px 10px;border-radius:3px;cursor:pointer;font-size:11px;font-family:inherit">Reload</button>';
-          banner.querySelector('button').onclick = () => location.reload();
-          document.body.appendChild(banner);
-        }
-      });
-    });
   }).catch(()=>{});
 }
 

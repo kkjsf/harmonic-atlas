@@ -4,7 +4,7 @@ const VERSION = new URL(self.location).searchParams.get('v') || 'dev';
 const CACHE   = 'harmonic-atlas-' + VERSION;        // app shell, replaced every deploy
 const RUNTIME = 'harmonic-atlas-runtime';           // audio samples (CDN and own), survives deploys
 
-const ASSETS = ['./index.html', './manifest.json',
+const ASSETS = ['./manifest.json',
   './icons/icon-192.png','./icons/icon-512.png',
   './icons/icon-maskable-192.png','./icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png','./icons/favicon-32.png'];
@@ -20,15 +20,17 @@ const RUNTIME_HOSTS = [
 ];
 
 self.addEventListener('install', e => {
-  // Cache assets one at a time. addAll() is atomic: a single 404 or redirect
-  // rejects the whole batch and leaves nothing precached, which is how a dev
-  // server that redirects /index.html could silently kill the offline shell.
+  // The page itself is required: without it this worker would replace one that can
+  // open the app offline, so the install fails and is retried on the next visit.
+  // The rest one at a time: a single 404 must not cost the whole batch.
   // cache: 'reload' skips the browser's HTTP cache, which would otherwise hand
   // the new version a stale copy (an old icon) to serve cache-first.
   e.waitUntil(caches.open(CACHE).then(c =>
-    Promise.all(ASSETS.map(u =>
-      c.add(new Request(u, { cache: 'reload' })).catch(err => console.warn('[sw] precache skipped', u, err && err.message))
-    ))
+    Promise.all([
+      c.add(new Request('./index.html', { cache: 'reload' })),
+      ...ASSETS.map(u =>
+        c.add(new Request(u, { cache: 'reload' })).catch(err => console.warn('[sw] precache skipped', u, err && err.message)))
+    ])
   ));
   self.skipWaiting();
 });
@@ -54,8 +56,10 @@ self.addEventListener('fetch', e => {
   // refreshes the cache for next time.
   if (req.mode === 'navigate') {
     const network = fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy));
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy));
+      }
       return res;
     });
     const cached = () => caches.match(req).then(r => r || caches.match('./index.html'));
@@ -63,7 +67,8 @@ self.addEventListener('fetch', e => {
       let done = false;
       const finish = r => { if (!done && r) { done = true; resolve(r); } };
       const timer = setTimeout(() => cached().then(finish), 3000);
-      network.then(r => { clearTimeout(timer); finish(r); })
+      // An error page (server down, captive portal) is no reason to lose the app.
+      network.then(r => { clearTimeout(timer); r.ok ? finish(r) : cached().then(c => finish(c || r)); })
              .catch(() => { clearTimeout(timer); cached().then(r => r ? finish(r) : finish(Response.error())); });
     }));
     e.waitUntil(network.catch(() => {}));

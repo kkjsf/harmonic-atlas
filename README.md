@@ -38,7 +38,7 @@ Seven sub-tabs:
 - **Scale** — the full fretboard plus CAGED positions
 - **Shell** — three-note shell voicings
 - **Drop 2 / Drop 3** — jazz voicings: all 4 inversions × 3 string sets; slash notation for inversion (e.g. Gmaj7/B)
-- **Alt. Dom** — altered dominant voicings for every dominant chord in the current key (V7 + secondary dominants). Covers 12 chord types across 27 shapes: 7♭9, 7♯9, 7sus4♭9, 13♭9, 13♯9, 7♯11, 7♭13, 7♭9♭13, 7♭5♭9, 7♭5♯9, 7♯5♭9, 7♯5♯9. Moveable shapes rooted on the E, A or D string, every one voiced within a 4-fret span. The tab is greyed out when the current harmonisation has no dominant chords.
+- **Alt. Dom** — altered dominant voicings for every dominant chord in the current key (V7 + secondary dominants). Covers 12 chord types across 24 shapes: 7♭9, 7♯9, 7sus4♭9, 13♭9, 13♯9, 7♯11, 7♭13, 7♭9♭13, 7♭5♭9, 7♭5♯9, 7♯5♭9, 7♯5♯9. Moveable shapes rooted on the E, A or D string, every one voiced within a 4-fret span. The tab is greyed out when the current harmonisation has no dominant chords.
 
 **Chord diagram navigation** — click any diagram to open it enlarged. Use ◀ ▶ buttons, swipe left/right, or arrow keys to step through all diagrams in the current view. The previous and next chord names are shown as context labels.
 
@@ -187,7 +187,7 @@ A microphone tuner for guitar, mandolin, 5-string banjo, ukulele, or any note (C
 37 curated links across 9 categories, sourced from Jens Larsen, Jazz Guitar BE, Jazz Guitar Licks, and Matt Warnock Guitar:
 
 - **Jazz Licks & Vocabulary** (4) — enclosures, chromatic approaches, arpeggios
-- **Bebop** (7) — bebop scales (dominant, major, minor/Dorian), classic licks, Charlie Parker vocabulary
+- **Bebop** (5) — bebop scales (dominant, major, minor/Dorian), classic licks, Charlie Parker vocabulary
 - **Chord Melody** (3) — arranging melody and harmony simultaneously
 - **Walking Bass** (4) — bass lines with chord voicings, Joe Pass style
 - **Improvisation Concepts** (3) — phrasing, target notes, jazz blues
@@ -254,7 +254,7 @@ Below 700 px the page is laid out for the thumb:
 - Under it, a **degree rail** (I, ii, iii... with each chord) jumps to that degree and lights up the one on screen (in Chords › Tonnetz it selects the chord on the map).
 - **Bottom bar**: Chords, Guitar, Mandolin, Banjo, Piano. The sub-tabs of each instrument are one row that scrolls sideways; chord diagrams show two per row.
 - **Menu** (app icon): the circle of fifths on top (it leads to the full circle and its tools), then composer, tuner, compare scales, jazz resources, guide, technical details, and the history.
-- The chord modes are one row of chips. Nothing on the main screen is smaller than 12 px, and buttons are at least 40 px.
+- The chord modes are one row of chips. Nothing on the main screen is smaller than 12 px, and the main buttons are at least 40 px high.
 
 ---
 
@@ -266,7 +266,7 @@ Below 700 px the page is laid out for the thumb:
 | Guitar | Tone.js Sampler → nbrosowsky acoustic guitar samples (CDN, 37 notes) |
 | Mandolin, Banjo | `compStringSampler(instr)` → the app's own Philharmonia samples (same `triggerAttackRelease` / `releaseAll` as a Tone.Sampler) |
 | Drums | Raw Web Audio API synthesis (`_synthKick`, `_synthSnare`, `_synthHihat`, `_synthRide`, `_synthClap`) |
-| Scale staff | `sampler.triggerAttackRelease` via Tone.Transport |
+| Scale staff | `sampler.triggerAttackRelease`, one `setTimeout` per note |
 | Chord card buttons | `sampler.triggerAttackRelease` directly |
 
 ---
@@ -277,12 +277,14 @@ Below 700 px the page is laid out for the thumb:
 
 ```
 harmonic-atlas/
-├── index.html          ← The entire app (HTML + CSS + JS, ~14 000 lines)
+├── index.html          ← The entire app (HTML + CSS + JS, ~18 000 lines)
 ├── manifest.json       ← PWA config (name, icon, theme)
 ├── sw.js               ← Service worker (network-first HTML, cache-first own assets,
 │                          stale-while-revalidate for Tone.js and the audio samples)
 ├── dev-server.js       ← Local dev server with live-reload
 ├── start.bat           ← Windows launcher (double-click)
+├── samples/            ← Mandolin and banjo recordings (Philharmonia)
+├── tests/              ← Engine tests: node tests/engine.test.js
 └── icons/
     ├── icon-192.png
     ├── icon-512.png
@@ -340,8 +342,8 @@ git push
 |---|---|
 | Chord card play/arp buttons | `addCardPlayBtn` → `playMidiNote` (piano) |
 | Instrument diagram Strum / Chord / Arp | `attachSoundBars` → `voicingSound` → `playVoicing`: guitar sampler, piano sampler, `sampleNote` (mandolin and banjo recordings), or `pluckNote` (Karplus-Strong) |
-| Scale staff playback | `Tone.Transport.schedule` → sampler |
-| Composition player | `Tone.Transport.schedule` → `activeSampler` (piano or guitar) |
+| Scale staff playback | one `setTimeout` per note → sampler |
+| Composition player | `Tone.Transport.schedule` → `activeSampler` (piano, guitar, mandolin or banjo) |
 | Composition drums | Raw Web Audio API — `_synthKick`, `_synthSnare`, `_synthHihat`, `_synthRide`, `_synthClap` |
 
 `Tone.start()` is called on first user interaction to satisfy browser autoplay policy. Composition playback uses `Tone.Transport` exclusively — this enables `Tone.Transport.cancel(0)` for a clean stop. A `_compPlayGen` counter guards stale callbacks after stop. A `compPendingRestart` flag triggers a seamless loop restart at the next cycle boundary when chords are modified during playback.
@@ -361,7 +363,7 @@ git push
 | `compRenderDetail(comp)` / `compRenderChordRow(comp)` | Composition UI rendering |
 | `compLoad()` / `compSave()` / `compUpdate()` / `compCreate()` / `compDelete()` | localStorage CRUD for compositions |
 | `getImprovSuggestions(chord)` | Quality-based scale suggestions for the improv overlay |
-| `updateImprovOverlay(comp, idx)` | Updates improv overlay for the currently playing chord |
+| `compMatchChords(pool, q)` | Chord search: the app's own symbols plus the usual spellings (Cmaj7, C-7, Cm7b5, A#7...) |
 | `makeScaleFretboardSVG` | Full horizontal fretboard SVG |
 | `findGripShapes(instr, ivArray)` / `getGrips(instr, rootPc, ivArray, opts)` | Closed-grip search: relative shapes (cached per interval set), then resolved to frets for one root. `allowOpen` switches between the banjo Chords tab and the closed tabs |
 | `makeGripDiagram(instr, grip, rootPc, w, opts)` | Grip diagram for both instruments; draws the banjo drone as a short column with its nut at fret 5 |

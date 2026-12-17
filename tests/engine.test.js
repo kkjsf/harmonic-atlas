@@ -1,6 +1,6 @@
 // Engine tests for Harmonic Atlas: node tests/engine.test.js
 //
-// Loads the first <script> block of index.html in a Node VM with a do-nothing DOM,
+// Loads the two <script> blocks of index.html in a Node VM with a do-nothing DOM,
 // then checks the engine BY NAME ("E major pentatonic is E F# G# B C#", "C is
 // x32010"). The v74 lesson: invariant-only checks (span, finger count) passed while
 // the most important shapes were missing, so every check here names the expected
@@ -12,7 +12,7 @@ const vm = require('vm');
 const assert = require('assert');
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const block = html.match(/<script>\r?\n([\s\S]*?)<\/script>/)[1];
+const [block, composerBlock] = [...html.matchAll(/<script>\r?\n([\s\S]*?)<\/script>/g)].map(m => m[1]);
 
 // A DOM stand-in that accepts any call or property access, so the app's top-level
 // wiring runs without a browser and the pure functions are left to test.
@@ -56,6 +56,7 @@ ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx;
 vm.createContext(ctx);
 try { vm.runInContext(block, ctx, { filename: 'index.html#script1' }); }
 catch (e) { /* the page wiring may stop on the stub; the engine is defined above it */ }
+try { vm.runInContext(composerBlock, ctx, { filename: 'index.html#script2' }); } catch (e) { /* same */ }
 const run = code => vm.runInContext(code, ctx);
 
 let passed = 0;
@@ -382,6 +383,76 @@ check('Tonnetz: a full-screen link (f=1) reopens full screen, on the Tonnetz onl
 // ── Shared links and share codes ──
 check('a malformed link is ignored, not fatal', () => eq(run(`[decodeHash('#k=0&s=%25'), decodeHash('#k=0&s=constructor')].join(',')`), ','));
 check('a link keeps known values only', () => eq(run(`JSON.stringify(decodeHash('#k=2&s=Dorian&m=99&v=zzz'))`), '{"key":2,"scale":"Dorian","mode":"4","view":"list","full":false}'));
+
+// ── v93 review ──
+const J = JSON.stringify;
+const inKey = (k, s, m, code) => `(() => { const old = [state.key, state.scale, state.mode]; state.key = ${k}; state.scale = ${J(s)}; state.mode = ${J(m)};
+  const sd = SCALES[state.scale], notes = spellScale(${k}, sd.intervals, sd); try { return ${code}; } finally { [state.key, state.scale, state.mode] = old; } })()`;
+check('E A-shape arpeggio with notes at fret 1 draws them all inside the neck', () => {
+  eq(run(`(() => { const bad = []; for (let r = 0; r < 12; r++) for (const iv of [[0,4,7,11],[0,3,7,10],[0,4,7,10],[0,3,6,10],[0,3,6,9]])
+    computeArpeggioPositions(iv.map(i => (r + i) % 12), r).forEach(p => {
+      const svg = makeArpeggioDiagram(p.notes, r, 440), fretted = p.notes.filter(n => n.fret > 0).length;
+      const xs = [...svg.matchAll(/<circle cx="([0-9.-]+)" cy="[0-9.]+" r="7.5"/g)].map(m => +m[1]);
+      if (xs.length !== fretted || xs.some(x => x < 20)) bad.push(r + ':' + iv); });
+    return bad.join(' ') || 'ok'; })()`), 'ok');
+});
+check('Shell, Drop and Arpeggio take the secondary subdominants of their mode (IV of ii in C is GΔ7)', () => {
+  eq(run(inKey(0, 'Major (Ionian)', 'secsub', `secondaryChordItems(notes, sd).items.map(x => x.chord.root + x.chord.sym).join(' ')`)), 'GΔ7 AΔ7 BbΔ7 DΔ7');
+});
+check('no voicing pairs an open string with a hand above fret 5', () => {
+  eq(run(`(() => { const bad = []; for (let r = 0; r < 12; r++) for (const iv of [[0,4,11],[0,3,10],[0,4,10],[0,11,4],[0,10,3]]) for (const ss of [[0,2,3],[1,2,3],[0,1,2],[1,3,4],[2,3,4]]) {
+    const v = computeGuitarVoicing(iv.map(i => r + i), ss, true); if (v && v.includes(0) && Math.max(...v) > 5) bad.push(v.join('-')); } return bad.join(' ') || 'ok'; })()`), 'ok');
+});
+check('relative keys keep the key signature: E major is C# Aeolian', () => {
+  eq(run(`findScaleRelationships(4, 'Major (Ionian)').relative.find(x => x.scale.startsWith('Aeolian')).label`), 'C# Aeolian (Natural Minor)');
+});
+check('scale-tab degrees: the tritone is b5 in Locrian, #4 in Lydian', () => {
+  eq(run(`['Locrian', 'Lydian', 'Altered (Super Locrian)'].map(s => scaleDegreeLabels(SCALES[s].intervals, SCALES[s])[6] + scaleDegreeLabels(SCALES[s].intervals, SCALES[s])[0]).join(' ')`), '♭5R ♯4R ♭5R');
+});
+check('Bø7♭9 keeps its flat 5th (F) on the guitar, or any ninth chord on an altered 5th that a hand can hold', () => {
+  eq(run(`getBasicVoicing(11, [0, 3, 6, 10, 13]).pcs6.includes(5)`), true);
+});
+check('five-note chords: every root and stack still has a shape', () => {
+  eq(run(`(() => { const bad = []; for (let r = 0; r < 12; r++) for (const iv of [[0,3,6,10,13],[0,3,6,10,14],[0,4,8,11,14],[0,4,6,10,13],[0,4,7,10,14]]) if (!getBasicVoicing(r, iv)) bad.push(r + ':' + iv); return bad.join(' ') || 'ok'; })()`), 'ok');
+});
+check('negative harmony in A major is spelled in A minor', () => {
+  eq(run(`['A C# E G#', 'E G# B D'].map(c => buildNegChord(c.split(' '), 9)).map(n => n.root + n.sym + '=' + n.notes.join('')).join(' ')`), 'FΔ7=FACE Bø7=BDFA');
+});
+check('C7 has Gb7 for tritone substitute, F#7 has C7', () => eq(run(`rootOnLetter('C', 4, 6) + ' ' + rootOnLetter('F#', 4, 0)`), 'Gb C'));
+check('altered dominants: the #9 of C is D#, its b5 Gb, its #11 F#, its b13 Ab', () => {
+  eq(run(`['7♯9', '7♭5♭9', '7♯11', '7♯5♭9', '7♭9♭13'].map(s => altDomNames(0, 'C', ALT_DOM_VOICINGS.find(a => a.sym === s)).join('')).join(' ')`), 'CEBbD# CEGbBbDb CEBbF# CEG#BbDb CEBbDbAb');
+});
+check('Half-Whole Diminished sends its tonic dominant to Alt. Dom', () => {
+  eq(run(inKey(0, 'Half-Whole Diminished', '4', `altDomRoots(notes, sd).map(r => r.name).join(' ')`)), 'C');
+});
+check('seven-note scales name each degree once', () => {
+  eq(run(`Object.values(SCALES).filter(s => s.intervals.length === 7 && new Set(degreeNames(s.intervals)).size < 7).length`), 0);
+});
+check('Others on C major pentatonic: Csus2, C6 and C6/9 are there, C5 too', () => {
+  eq(run(inKey(0, 'Major Pentatonic', 'others', `['sus2', '6', '6/9', '5'].map(s => buildOtherChords(notes, sd.intervals, 0).find(c => c.sym === s)?.notes.join('')).join(' ')`)), 'CDG CEGA CEGAD CG');
+});
+check('the blues scale reads 1 b3 4 b5 5 b7', () => eq(run(`scaleIdentity(SCALES.Blues.intervals, SCALES.Blues)`), '1  ♭3  4  ♭5  5  ♭7'));
+check('mandolin power chords double both notes: C5, G5, D5, A5', () => {
+  eq(run(`[0, 7, 2, 9].map(r => getMandolinVoicing(r, [0, 7]).frets4.join('-')).join(' ')`), '5-5-3-3 0-0-5-3 2-0-5-5 2-2-0-0');
+});
+check('mandolin diagram draws every fretted string, however wide', () => {
+  eq(run(`(makeMandoDiagram([5, 5, 3, 8], [0, 7, 0, 0], 0, 116).match(/<circle/g) || []).length`), 4);
+});
+check('first strum never falls before the start', () => {
+  eq(run(`(() => { for (let i = 0; i < 400; i++) if (getStrumDurations(2, 4)[0].offset < 0) return 'early'; return 'ok'; })()`), 'ok');
+});
+check('swing moves the "and" of the beat only, by half a beat x swing / 200', () => {
+  eq(run(`(() => { const old = [activeStrum, progSwing]; activeStrum = 'Folk'; progSwing = 75;
+    const at = getStrumDurations(4, 4).map(h => ((h.offset + 0.01) % 1).toFixed(1)); [activeStrum, progSwing] = old; return [...new Set(at)].sort().join(' '); })()`), '0.0 0.7');
+});
+check('MusicXML: C and G alone are a power chord, not a sus2', () => eq(run(`(m => m.name + m.sym + ' ' + m.notes.join(''))(_matchChordFromPcs([0, 7], 0))`), 'C5 CG'));
+check('chord search reads the usual spellings', () => {
+  eq(run(`(() => { const pool = buildAllKeysChordPool(); return ['Cmaj7', 'CM7', 'Cmin7', 'C-7', 'Cm7b5', 'Cdim7', 'Cdim', 'Caug', 'CmMaj7', 'Cmadd9', 'A#7', 'Gbmaj9', 'C', 'Cmaj'].map(q => (c => c ? c.name + c.sym : '-')(compMatchChords(pool, q)[0])).join(' '); })()`),
+    'CΔ7 CΔ7 Cm7 Cm7 Cø7 C°7 C° C+ CmΔ7 Cmadd9 Bb7 F#Δ9 C C');
+});
+check('a backup keeps long pieces whole: 1000 chords, a 200-beat chord', () => {
+  eq(run(`(c => c.chords.length + ' ' + c.chords[0].beats)(_sanitizeComp({ title: 't', chords: Array.from({ length: 1000 }, () => ({ name: 'C', sym: '', notes: ['C'], pcs: [0], beats: 200 })) }))`), '1000 200');
+});
 
 const total = passed + failures.length;
 if (failures.length) {
